@@ -44,3 +44,20 @@ test('follow-up drafting and review both receive the conversation and follow-up 
     assert.equal(JSON.parse(input.content).question, '오후입니다.');
   }
 });
+
+test('a short reply retains the original topic and intermediate observations on both passes', async () => {
+  const exchanges = [
+    ['소진 상담', '가장 힘든 시간대는 언제인가요?'],
+    ['주로 오후예요.', '그 시간에 무엇부터 하시나요?'],
+    ['활동을 정리해요.', '앞서 어떤 방법을 시도했나요?'],
+    ['잠깐 쉬어 봤어요.', '쉬고 나서 달라진 점은 무엇이었나요?'],
+    ['아직 살펴보지 못했어요.', '언제 다시 살펴볼 수 있나요?'],
+  ];
+  const history = exchanges.flatMap(([q, a]) => [{role:'user', content:q}, {role:'assistant', content:a}]);
+  const result = await consult({question:'내일요.', history, evidence, policy:{}, generate: async messages => {
+    const input = JSON.parse(messages[1].content);
+    assert.deepEqual(input.history, history);
+    return '모의 자문';
+  }});
+  assert.deepEqual(result.evidence.map(source => source.id), ['good']);
+});

@@ -8,8 +8,10 @@
 .answer-body ul, .answer-body ol { padding-left: 1.45rem; }
 .answer-body li + li { margin-top: .35rem; }
 .answer-body h3 { color: #164d46; font-size: 1.05rem; margin: 1rem 0 .25rem; }
-.answer-body .next-question { padding: .15rem .9rem .05rem; margin: .85rem 0; border-left: 3px solid #549585; background: #eff7f4; }
-.answer-body .next-question h3 { margin-top: .4rem; }
+.consult-turn .next-question { padding: .5rem .9rem; margin: .85rem 0 0; border-left: 3px solid #549585; background: #eff7f4; line-height: 1.65; }
+.consult-turn .next-question h3 { margin: 0; font-size: 1rem; color: #164d46; }
+.consult-turn .next-question p { margin: .25rem 0; }
+.consult-turn:has(> .next-question) { padding-bottom: 0; border-bottom: 0; margin-bottom: .65rem; }
 .answer-body details, .turn-sources { border-bottom: 1px solid #e0e9e5; margin: .5rem 0; padding: .25rem 0; }
 .answer-body summary, .turn-sources summary { color: #315a52; padding: .35rem 0; }
 .turn-sources a { display: block; padding: .3rem 0; }
@@ -18,6 +20,8 @@
 .turn-actions button, .follow-prompts button, #case .quiet-button { margin: 0; color: #22574d; background: #eff5f2; font-size: .92rem; padding: .55rem .75rem; }
 .follow-prompts button { border: 1px solid #bad3ca; background: white; }
 .follow-prompts { margin-bottom: 1rem; }
+#followPrompts summary { color: #315a52; font-size: .95rem; }
+#followPrompts .follow-prompts { margin: .5rem 0 0; }
 .question-heading { justify-content: space-between; margin-bottom: .4rem; }
 .question-heading label { margin: 0; }
 #case #directQuestion { min-height: 5.5rem; line-height: 1.55; }
@@ -29,10 +33,6 @@
 <h2 id="conversationHeading">어떤 어려움이 있으신가요?</h2>
 <p id="conversationIntro">현장의 고민을 자유롭게 작성해 주세요. 실명, 기관명 등 식별정보는 제외하세요.</p>
 <div id="directChat" aria-label="자문 대화"></div>
-<div id="followPrompts" class="follow-prompts" hidden aria-label="후속 질문 예시">
-  <button type="button" data-prompt="앞에서 제안한 지원을 현장에서 어떤 말로 시작하면 좋을까요?">현장에서 쓸 말 예시</button>
-  <button type="button" data-prompt="앞에서 제안한 지원을 해 본 뒤 무엇을 관찰하고 기록하면 좋을까요?">관찰할 점</button>
-</div>
 <div class="question-heading"><label id="questionLabel" for="directQuestion">고민 또는 추가 질문</label>
 <button type="button" id="voiceInput" class="quiet-button" aria-pressed="false" hidden>음성 입력</button></div>
 <textarea maxlength="4000" id="directQuestion" rows="3" placeholder="지원 과정에서 겪고 있는 어려움을 이야기해 주세요."></textarea>
@@ -41,6 +41,14 @@
 <div class="send-actions"><button id="askButton" class="primary" onclick="askDirect()">전문자문 받기</button>
 <button type="button" class="quiet-button" onclick="clearDirect()">새 대화</button></div>
 <p id="directStatus" role="status"></p>
+<details id="followPrompts" hidden><summary>이어서 요청하기</summary>
+  <div class="follow-prompts">
+    <button type="button" data-prompt="이 상황에 맞는 지원을 함께 구체화하고 싶어요. 먼저 무엇을 이야기하면 좋을까요?">함께 구체화하기</button>
+    <button type="button" data-prompt="앞에서 제안한 지원을 현장에서 어떤 말로 시작하면 좋을까요?">현장에서 쓸 말 예시</button>
+    <button type="button" data-prompt="앞에서 제안한 지원을 해 본 뒤 무엇을 관찰하고 기록하면 좋을까요?">관찰할 점</button>
+    <button type="button" data-prompt="여기까지 이야기한 사실과 다음에 해볼 일을 짧게 정리해 주세요.">여기까지 정리</button>
+  </div>
+</details>
 <details id="connectionSettings"><summary>인증 및 연결 설정</summary>
 <form id="accessForm"><label for="personalKey">개인용 인증키</label>
 <input id="personalKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="이 기기에서 처음 사용할 때 입력">

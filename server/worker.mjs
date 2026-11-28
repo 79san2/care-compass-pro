@@ -1,4 +1,4 @@
-import { consult } from '../engine/consult.mjs';
+import { consult, MAX_HISTORY_MESSAGES } from '../engine/consult.mjs';
 import evidence from '../knowledge/evidence.json' with { type: 'json' };
 import policy from '../knowledge/consultation-policy.json' with { type: 'json' };
 
@@ -122,7 +122,7 @@ export default {
       }
       const history = Array.isArray(body.history) ? body.history
         .filter(x => x && ['user', 'assistant'].includes(x.role) && typeof x.content === 'string')
-        .slice(-6).map(x => ({ role: x.role, content: x.content.slice(0, 2000) })) : [];
+        .slice(-MAX_HISTORY_MESSAGES).map(x => ({ role: x.role, content: x.content.slice(0, 2000) })) : [];
       const localReferences = Array.isArray(body.localReferences) ? body.localReferences
         .filter(x => x && typeof x.title === 'string' && typeof x.excerpt === 'string')
         .slice(0, 2).map(x => ({ title: x.title.slice(0, 200), excerpt: x.excerpt.slice(0, 1500) })) : [];

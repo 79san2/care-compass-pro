@@ -257,15 +257,26 @@ function renderAnswer(answer, sources) {
   return body;
 }
 
-function setConversationMode(ongoing) {
+function setConversationMode(ongoing, followUp = null) {
   const heading = direct('conversationHeading');
+  const input = direct('directQuestion');
   if (heading) {
     heading.textContent = ongoing ? '자문 대화' : '어떤 어려움이 있으신가요?';
     direct('conversationIntro').hidden = ongoing;
-    direct('followPrompts').hidden = !ongoing;
+    const prompts = direct('followPrompts');
+    prompts.hidden = !ongoing;
+    prompts.open = ongoing && !followUp;
     direct('questionLabel').textContent = ongoing ? '이어서 이야기하기' : '고민 또는 추가 질문';
   }
-  direct('directQuestion').placeholder = ongoing ? '답하거나 더 궁금한 점을 적어 주세요.' : '지원 과정에서 겪고 있는 어려움을 이야기해 주세요.';
+  input.removeAttribute('aria-describedby');
+  if (followUp) {
+    input.setAttribute('aria-describedby', followUp.id);
+    if (heading) direct('questionLabel').textContent = '내 답변';
+    input.placeholder = '관찰한 내용을 짧게 답해 주세요. 아직 모르셔도 괜찮습니다.';
+    direct('askButton').textContent = '답변 보내기';
+    return;
+  }
+  input.placeholder = ongoing ? '더 궁금한 점이나 새로 알게 된 내용을 적어 주세요.' : '지원 과정에서 겪고 있는 어려움을 이야기해 주세요.';
   direct('askButton').textContent = ongoing ? '후속 질문 보내기' : '전문자문 받기';
 }
 
@@ -319,11 +330,49 @@ function appendAnswer(question, data) {
     actions.append(button);
   }
   turn.append(actions);
+  const nextQuestion = answerBody.querySelector('.next-question');
+  const asked = nextQuestion
+    ? [...nextQuestion.querySelectorAll('p, li')].map(item => item.textContent).join(' ').trim()
+    : '';
+  if (asked) {
+    nextQuestion.id = 'consult-question-' + directHistory.length;
+    turn.append(nextQuestion);
+  }
   direct('directChat').append(turn);
-  setConversationMode(true);
+  setConversationMode(true, asked ? nextQuestion : null);
   if (location.hash !== '#register' && direct('directQuestion').value.trim() === question) {
     turn.scrollIntoView({ block: 'start' });
   }
+  return asked;
+}
+
+function shorten(text, limit) {
+  if (text.length <= limit) return text;
+  const end = Math.floor(limit / 4);
+  return text.slice(0, limit - end - 3) + '\n…\n' + text.slice(-end);
+}
+
+function consultationBody(question, localReferences) {
+  // Retain the first exchange and the most recent ones as complete pairs.
+  const turns = directHistory.length <= 24 ? directHistory : [...directHistory.slice(0, 2), ...directHistory.slice(-22)];
+  const history = turns.map((item, index) => {
+    const recent = index >= turns.length - 4;
+    const limit = recent ? 2000 : item.role === 'user' ? 500 : 350;
+    let content = shorten(item.content, limit);
+    if (item.asked && !content.includes(item.asked)) {
+      // A short reply such as “오후예요” needs the question that prompted it.
+      const asked = shorten(item.asked, Math.min(400, Math.floor(limit / 2)));
+      content = shorten(item.content, limit - asked.length - 1) + '\n' + asked;
+    }
+    return { role: item.role, content };
+  });
+  const payload = { question, history, localReferences };
+  let body = JSON.stringify(payload);
+  while (body.length > 24000 && history.length) {
+    history.splice(history.length > 4 ? 2 : 0, 2);
+    body = JSON.stringify(payload);
+  }
+  return body;
 }
 
 async function askDirect() {
@@ -348,11 +397,6 @@ async function askDirect() {
   }
   const candidates = selectLocalReferences(question);
   const localReferences = candidates.length && confirm('관련 등록 자료 일부를 자문 서버로 전송할까요? 공개자료이며 개인정보가 없는 경우에만 동의하세요. 취소해도 일반 자문은 진행됩니다.') ? candidates : [];
-  // Keep the original concern when a conversation extends beyond three exchanges.
-  const recent = directHistory.length <= 6 ? directHistory : [directHistory[0], ...directHistory.slice(-4)];
-  const history = recent.map(({ role, content }) => ({
-    role, content: content.length <= 2000 ? content : content.slice(0, 1450) + '\n…\n' + content.slice(-540),
-  }));
   const controller = new AbortController();
   activeRequest = controller;
   if (direct('voiceStatus')) direct('voiceStatus').textContent = '';
@@ -372,7 +416,7 @@ async function askDirect() {
     const response = await fetch(workerOrigin + '/api/consult', {
       method: 'POST', credentials: 'omit', signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson', Authorization: authorization(accessKey) },
-      body: JSON.stringify({ question, history, localReferences }),
+      body: consultationBody(question, localReferences),
     });
     if (activeRequest !== controller) return;
     receivedHeaders = true;
@@ -404,8 +448,8 @@ async function askDirect() {
       status.textContent = '서버에 연결됐지만 읽을 수 있는 답변이 없습니다 (응답 형식). 질문을 유지했습니다.';
       return;
     }
-    appendAnswer(question, data);
-    directHistory.push({ role:'user', content:question }, { role:'assistant', content:data.answer });
+    const asked = appendAnswer(question, data);
+    directHistory.push({ role:'user', content:question }, { role:'assistant', content:data.answer, asked });
     if (input.value.trim() === question) input.value = '';
     status.textContent = '자문 답변 완료';
   } catch {
