@@ -16,6 +16,9 @@
 .answer-body summary, .turn-sources summary { color: #315a52; padding: .35rem 0; }
 .turn-sources a { display: block; padding: .3rem 0; }
 .turn-actions, .follow-prompts, .send-actions, .question-heading { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.cited-source { padding: .5rem 0; }
+.cited-source + .cited-source { border-top: 1px solid #e0e9e5; }
+.cited-source p { font-size: .94rem; margin: .3rem 0; }
 .turn-actions { margin-top: .8rem; }
 .turn-actions button, .follow-prompts button, #case .quiet-button { margin: 0; color: #22574d; background: #eff5f2; font-size: .92rem; padding: .55rem .75rem; }
 .follow-prompts button { border: 1px solid #bad3ca; background: white; }
@@ -43,6 +46,7 @@
 <p id="directStatus" role="status"></p>
 <details id="followPrompts" hidden><summary>이어서 요청하기</summary>
   <div class="follow-prompts">
+    <button type="button" data-prompt="지금까지의 대화로 팀원에게 전달할 자문과 다음에 확인할 관찰 기준 한 가지를 작성해 주세요.">팀원에게 전달할 자문</button>
     <button type="button" data-prompt="이 상황에 맞는 지원을 함께 구체화하고 싶어요. 먼저 무엇을 이야기하면 좋을까요?">함께 구체화하기</button>
     <button type="button" data-prompt="앞에서 제안한 지원을 현장에서 어떤 말로 시작하면 좋을까요?">현장에서 쓸 말 예시</button>
     <button type="button" data-prompt="앞에서 제안한 지원을 해 본 뒤 무엇을 관찰하고 기록하면 좋을까요?">관찰할 점</button>

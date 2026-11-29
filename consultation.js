@@ -177,7 +177,10 @@ function citedSources(data) {
     if (!ref) continue;
     try {
       const url = new URL(ref.url);
-      if (url.protocol === 'https:') sources.set(id, { title: ref.title || url.hostname, href: url.href, number: sources.size + 1 });
+      if (url.protocol === 'https:') sources.set(id, {
+        title: ref.title || url.hostname, href: url.href, number: sources.size + 1,
+        design: ref.design, sections: ref.sections, summary: ref.summary, limitations: ref.limitations,
+      });
     } catch {}
   }
   return sources;
@@ -221,7 +224,7 @@ function renderAnswer(answer, sources) {
     if (!line) { list = null; continue; }
     const plain = line.replace(/\*\*/g, '').replace(/[:：]\s*$/, '');
     const heading = plain.match(/^#{1,6}\s+(.+)/)?.[1]
-      || plain.match(/^(?:\d+[.)]\s*)?(핵심 자문|오늘 해볼 지원|이어서 확인할 점|자세히 보기|근거와 적용 한계)$/)?.[1];
+      || plain.match(/^(?:\d+[.)]\s*)?(핵심 자문|오늘 해볼 지원|이어서 확인할 점|자세히 보기|근거와 적용 한계|팀원에게 전달할 자문|다음 슈퍼비전에서 확인할 점)$/)?.[1];
     if (heading) {
       list = null;
       if (/^(자세히 보기|근거와 적용 한계)$/.test(heading)) {
@@ -305,7 +308,16 @@ function appendAnswer(question, data) {
     const details = node('details');
     details.className = 'turn-sources';
     details.append(node('summary', '인용한 자료 ' + refs.length + '건'));
-    for (const ref of refs) details.append(sourceLink(ref, '[' + ref.number + '] ' + ref.title));
+    for (const ref of refs) {
+      const entry = node('div');
+      entry.className = 'cited-source';
+      entry.append(sourceLink(ref, '[' + ref.number + '] ' + ref.title));
+      const scope = [ref.design, ref.sections].filter(Boolean).join(' · ');
+      if (scope) entry.append(node('small', scope));
+      if (ref.summary) entry.append(node('p', ref.summary));
+      if (ref.limitations) entry.append(node('p', '적용 한계 · ' + ref.limitations));
+      details.append(entry);
+    }
     turn.append(details);
   }
   const links = [...sources].map(([id, ref]) => '[' + id + '] ' + ref.title + ' — ' + ref.href);

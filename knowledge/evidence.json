@@ -25,13 +25,11 @@
       "title": "Harper 및 Luiselli (2019) 이동 중 공격행동과 보행지원",
       "design": "성인 1명 사례연구",
       "keywords": [
-        "타해",
-        "공격",
-        "이동",
-        "전환",
-        "작업치료",
-        "신체",
-        "통증"
+        "보행지원",
+        "보행기",
+        "보행훈련",
+        "이동중공격",
+        "이동할때공격"
       ],
       "summary": "지적장애와 신체장애가 있는 남성의 이동 중 공격행동에 기능평가를 실시하고 보행훈련 보조기기를 적용하자 해당 이동 상황의 공격행동이 사라졌다고 보고했다.",
       "limitations": "단일 사례이며 전문 미검토. 보조기기는 개별 신체평가 필요.",
@@ -66,11 +64,13 @@
       "title": "McGill 외 (2018) 기관 전체 긍정적 행동지원",
       "design": "지원주거 환경 24곳 군집 무작위시험",
       "keywords": [
-        "조직",
-        "팀",
-        "슈퍼비전",
+        "기관차원",
+        "조직차원",
+        "조직문화",
+        "관리자코칭",
+        "지원환경",
         "PBS",
-        "환경"
+        "긍정적행동지원"
       ],
       "summary": "관리자 및 종사자 코칭과 8~11개월 모니터링을 포함한 환경 개선으로 도전행동 평가가 대조군보다 감소했고 추적관찰에도 차이가 유지되었다. 삶의 질 차이는 유의하지 않았다.",
       "limitations": "지원주거 연구로 주간개별지원에 직접 일반화 불가.",
@@ -87,11 +87,10 @@
       "design": "26개 팀 비무작위 군집 대조연구",
       "keywords": [
         "PBS",
-        "활동",
+        "긍정적행동지원",
+        "무기력",
         "자기결정",
-        "삶의",
-        "질",
-        "무기력"
+        "삶의질"
       ],
       "summary": "이용인 167명과 종사자 245명이 배정되었으며 분석 대상은 123명. 전체 과민성 감소의 집단 차이는 유의하지 않았으나 무기력 행동 감소 및 개인적 발달과 자기결정 영역 개선이 보고되었다.",
       "limitations": "비무작위 연구이며 하위집단 결과를 전체 이용인에게 일반화하지 않는다.",
@@ -106,79 +105,81 @@
       "id": "nice-ng11",
       "title": "NICE NG11 도전행동 예방 및 지원",
       "keywords": [
+        "기능평가",
+        "도전행동",
+        "긍정적행동지원",
+        "PBS",
         "자해",
         "타해",
         "공격",
         "거부",
-        "활동",
-        "신뢰",
-        "건강",
         "통증",
         "수면",
         "감각",
         "의사소통",
-        "PBS",
-        "기능평가",
-        "환경",
-        "가족",
-        "소진"
+        "전환",
+        "행동지원계획"
       ],
       "summary": "행동의 발생 및 비발생 조건과 지원자 반응을 관찰하여 기능 가설을 세운다. 건강과 의사소통, 감각 및 환경 요인을 함께 평가한다. 예방적 환경 조정, 대체 기술, 개별 활동과 삶의 질 지표를 포함한 지원계획을 검토한다.",
       "sections": "1.1.1–1.1.8, 1.5.4–1.6.1",
-      "url": "https://www.nice.org.uk/guidance/ng11/chapter/recommendations",
+      "url": "https://www.nice.org.uk/guidance/ng11/resources/challenging-behaviour-and-learning-disabilities-prevention-and-interventions-for-people-with-learning-disabilities-whose-behaviour-challenges-pdf-1837266392005#page=19",
       "design": "공식 전문지침",
       "limitations": "영국 서비스 체계 기반 지침이며 국내 제도 및 개인별 상황에 맞춘 적용 필요. 개별 성공 사례나 효과 크기를 입증하는 자료는 아님.",
       "verification": "verified",
-      "verificationScope": "공식 NICE 권고문 검색 색인 본문 대조; 직접 페이지 접근 제한",
-      "verifiedDate": "2026-11-26"
+      "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+      "verifiedDate": "2026-11-29",
+      "verificationGrade": "A",
+      "sourceType": "guideline"
     },
     {
       "id": "nice-ng93",
       "title": "NICE NG93 서비스 설계 및 제공",
       "keywords": [
-        "팀",
-        "조직",
         "가족",
-        "인권",
-        "선택",
-        "참여",
-        "전이",
-        "슈퍼비전",
-        "위험",
-        "제한",
-        "지원"
+        "보호자",
+        "전이지원",
+        "서비스전이",
+        "개인별지원계획",
+        "돌봄계획",
+        "사례회의",
+        "가정연계",
+        "지역사회지원"
       ],
       "summary": "개인의 선택과 관계 연속성을 중심으로 지원하고, 필요한 역량을 갖춘 인력을 배치한다. 당사자와 가족이 계획 및 검토에 참여하도록 하고 위험관리를 공동으로 수행한다.",
-      "sections": "1.1.9–1.1.10, 1.2.5, 1.2.15–1.2.18",
-      "url": "https://www.nice.org.uk/guidance/ng93/chapter/recommendations",
+      "sections": "1.1.9–1.1.10, 1.2.5, 1.2.14–1.2.17",
+      "url": "https://www.nice.org.uk/guidance/ng93/resources/learning-disabilities-and-behaviour-that-challenges-service-design-and-delivery-pdf-1837753480645#page=14",
       "design": "공식 전문지침",
       "limitations": "영국 서비스 체계 기반 지침이며 국내 제도 및 개인별 상황에 맞춘 적용 필요. 개별 성공 사례나 효과 크기를 입증하는 자료는 아님.",
       "verification": "verified",
-      "verificationScope": "공식 NICE 권고문 검색 색인 본문 대조; 직접 페이지 접근 제한",
-      "verifiedDate": "2026-11-26"
+      "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+      "verifiedDate": "2026-11-29",
+      "verificationGrade": "A",
+      "sourceType": "guideline"
     },
     {
       "verification": "verified",
-      "verifiedDate": "2026-11-28",
+      "verifiedDate": "2026-11-29",
       "id": "nice-staff-supervision",
       "title": "NICE NG11 종사자 교육·정서지원·슈퍼비전",
       "keywords": [
-        "팀장",
-        "팀원",
-        "종사자",
+        "슈퍼비전",
+        "수퍼비전",
         "소진",
         "스트레스",
-        "슈퍼비전",
-        "교육",
-        "업무",
-        "지원"
+        "정서지원",
+        "직원교육",
+        "종사자교육",
+        "팀원교육",
+        "업무부담"
       ],
       "summary": "기관은 예방적 지원 교육과 정서적 지원, 도움 요청이 가능한 환경, 정기적 슈퍼비전 및 실행 점검을 제공해야 한다.",
       "sections": "1.1.4–1.1.8",
       "design": "공식 전문지침",
       "limitations": "영국 지침이며 국내 제도에 맞춰 적용. 효과 크기를 제시하는 연구는 아님.",
-      "url": "https://www.nice.org.uk/guidance/ng11/chapter/recommendations",
-      "verificationScope": "공식 권고문 해당 절 대조"
+      "url": "https://www.nice.org.uk/guidance/ng11/resources/challenging-behaviour-and-learning-disabilities-prevention-and-interventions-for-people-with-learning-disabilities-whose-behaviour-challenges-pdf-1837266392005#page=9",
+      "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+      "verificationGrade": "A",
+      "sourceType": "guideline"
     },
     {
       "verification": "verified",
@@ -186,16 +187,12 @@
       "id": "hassiotis-2018",
       "title": "Hassiotis 외 (2018) PBS 종사자 교육 군집 무작위시험",
       "keywords": [
-        "PBS",
-        "교육",
-        "종사자",
-        "팀장",
-        "슈퍼비전",
-        "실패",
-        "도전행동",
-        "타해",
-        "자해",
-        "지원"
+        "PBS교육",
+        "행동지원교육",
+        "종사자교육",
+        "직원교육",
+        "팀원교육",
+        "교육효과"
       ],
       "summary": "영국 지역사회 지적장애 서비스 23곳, 성인 246명 대상. 12개월 동안 해당 PBS 교육 방식은 통상 지원 대비 도전행동을 유의하게 감소시키지 못했다.",
       "design": "군집 무작위시험",
@@ -211,14 +208,11 @@
       "id": "pbs-manager-2018",
       "title": "관리자 PBS 교육 평가 연구 (2018)",
       "keywords": [
-        "PBS",
-        "팀장",
-        "관리자",
-        "교육",
-        "종사자",
+        "PBS교육",
+        "관리자교육",
+        "관리자코칭",
         "슈퍼비전",
-        "삶의 질",
-        "도전행동"
+        "수퍼비전"
       ],
       "summary": "지역사회 서비스 관리자 50명에게 1년 교육을 실시한 비무작위 대조 연구. 도전행동 감소가 보고되었으나 이용인의 삶의 질 변화는 확인되지 않았다.",
       "design": "비무작위 대조 연구",
@@ -238,9 +232,7 @@
       "keywords": [
         "소진",
         "무력감",
-        "업무",
-        "팀장",
-        "종사자",
+        "업무부담",
         "스트레스",
         "성취감"
       ],
@@ -301,12 +293,8 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/21726318/",
       "keywords": [
         "두려움",
-        "타해",
-        "공격",
-        "소진",
-        "안전",
-        "종사자",
-        "면담"
+        "무서워",
+        "공격"
       ],
       "verification": "verified",
       "verificationScope": "PubMed 공식 공개 초록 확인; 전문 미검토",
@@ -322,13 +310,9 @@
       "limitations": "횡단분석이므로 인과관계 확정 불가.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29678313/",
       "keywords": [
-        "소진",
-        "타해",
         "공격",
-        "환경",
-        "팀",
-        "업무",
-        "종사자"
+        "위협",
+        "업무부담"
       ],
       "verification": "verified",
       "verificationScope": "PubMed 공식 초록 확인; 전문 미검토",
@@ -341,11 +325,10 @@
       "title": "유엔 장애인권리협약 제12조",
       "keywords": [
         "자기결정",
+        "선택권",
         "인권",
-        "선택",
-        "거부",
         "의사결정",
-        "돌봄윤리"
+        "권리침해"
       ],
       "summary": "장애인의 동등한 법적 능력과 그 행사에 필요한 지원을 보장하고 권리·의사·선호를 존중하는 안전장치를 요구한다.",
       "limitations": "법적 능력 행사에 관한 조항으로 신체적 개입의 허용 근거로 해석하지 않는다.",
@@ -361,12 +344,12 @@
       "id": "crpd-19",
       "title": "유엔 장애인권리협약 제19조",
       "keywords": [
-        "지역사회",
-        "참여",
-        "선택",
-        "활동",
-        "인권",
-        "고립"
+        "지역사회참여",
+        "지역사회생활",
+        "거주선택",
+        "지역사회접근",
+        "지역사회이용",
+        "자립생활"
       ],
       "summary": "거주 선택, 지역사회 지원서비스 접근 및 동등한 지역사회 참여를 보장한다.",
       "limitations": "국제 인권 규범이며 개별 활동 강제의 근거가 아님.",
@@ -382,23 +365,25 @@
       "id": "nice-ng11-restriction",
       "title": "NICE NG11 위기 대응과 최소 제한",
       "keywords": [
-        "인권",
-        "제한",
-        "타해",
-        "자해",
-        "위험",
-        "위기",
-        "돌봄윤리",
-        "안전"
+        "최소제한",
+        "신체개입",
+        "신체제한",
+        "위기대응",
+        "위기상황",
+        "위험행동",
+        "급박한위험",
+        "제압"
       ],
       "summary": "위기 대응은 예방적 지원과 병행하며 최후 수단으로 사용한다. 최소 제한 대안을 우선하고 제한적 개입의 필요성, 위험, 결과를 기록하고 검토하며 감소 계획을 마련한다.",
       "limitations": "영국 지침으로 국내 법적 허용 여부를 결정하지 않으며 구체적 신체개입 기술 지시로 사용하지 않는다.",
       "sections": "1.9.1–1.9.6",
-      "url": "https://www.nice.org.uk/guidance/ng11/chapter/Recommendations",
+      "url": "https://www.nice.org.uk/guidance/ng11/resources/challenging-behaviour-and-learning-disabilities-prevention-and-interventions-for-people-with-learning-disabilities-whose-behaviour-challenges-pdf-1837266392005#page=27",
       "design": "공식 전문지침",
       "verification": "verified",
-      "verificationScope": "공식 웹 권고문 또는 협약 조문 대조",
-      "verifiedDate": "2026-11-28"
+      "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+      "verifiedDate": "2026-11-29",
+      "verificationGrade": "A",
+      "sourceType": "guideline"
     },
     {
       "id": "kr-law-8",
@@ -426,11 +411,10 @@
       "summary": "국가와 지방자치단체는 최중증 발달장애인에게 일상생활 훈련, 취미활동, 긴급돌봄, 자립생활 등을 전문적·통합적으로 지원하는 서비스를 제공할 수 있다.",
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=012046",
       "keywords": [
-        "통합돌봄",
-        "활동",
-        "자립",
-        "지원",
-        "팀장"
+        "통합돌봄법령",
+        "발달장애인법",
+        "제29조의3",
+        "통합돌봄대상"
       ],
       "design": "국내 법령",
       "limitations": "법적 근거이며 중재 효과 연구가 아니다. 구체적 지원방법의 적법성은 개별 상황과 현행 규정에 따라 별도 검토.",
@@ -446,11 +430,9 @@
       "summary": "개별적·전문적 돌봄이 필요한 발달장애인의 지원 대상 기준 및 방문조사와 심의위원회 심의를 통한 서비스 결정 절차를 규정한다.",
       "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029182009",
       "keywords": [
-        "통합돌봄",
-        "자해",
-        "공격",
-        "의사소통",
-        "지원"
+        "통합돌봄대상",
+        "제19조의3",
+        "발달장애인법시행규칙"
       ],
       "design": "국내 법령",
       "limitations": "법적 근거이며 중재 효과 연구가 아니다. 구체적 지원방법의 적법성은 개별 상황과 현행 규정에 따라 별도 검토.",
