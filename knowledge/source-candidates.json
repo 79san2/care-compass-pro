@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "description": "원문 확인 및 저장 대기 목록. 자문 근거로 자동 사용하지 않음.",
+  "records": [
+    {
+      "id": "ntd-2017-1",
+      "title": "긍정행동지원 매뉴얼 1: 환경의 구조화",
+      "url": "https://ntd.or.kr/reference/424",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "ntd-2018-3",
+      "title": "긍정행동지원 매뉴얼 3: 안전한 실천",
+      "url": "https://ntd.or.kr/reference/426",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "ntd-2019-4",
+      "title": "긍정행동지원 매뉴얼 4: 환경과 활동의 개발 및 실천사례",
+      "url": "https://ntd.or.kr/reference/428",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    }
+  ]
+}
