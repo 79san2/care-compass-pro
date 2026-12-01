@@ -25,6 +25,38 @@
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
       "originalStored": false
+    },
+    {
+      "id": "pbs-protocol-2014",
+      "title": "PBS 종사자 교육 연구설계",
+      "url": "https://doi.org/10.1186/s12888-014-0219-6",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "pbs-adults-2020",
+      "title": "성인 PBS 지원 관련 연구 후보",
+      "url": "https://doi.org/10.1186/s12888-020-02577-1",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "pbs-experience-2025",
+      "title": "PBS 지원 경험 관련 연구 후보",
+      "url": "https://doi.org/10.1111/jppi.70032",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "ggwf-2017",
+      "title": "경기복지재단 도전행동 관련 조사자료",
+      "url": "https://ggwf.gg.go.kr/archives/33345",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
     }
   ]
 }
