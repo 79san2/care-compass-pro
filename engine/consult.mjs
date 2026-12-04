@@ -28,18 +28,30 @@ export async function consult({question,history=[],localReferences=[],evidence,p
  const draft = await generate([{role:"system",content:instructions},{role:"user",content:JSON.stringify(input)}]);
  if(typeof draft!=="string"||!draft.trim())throw Error("Empty model response");
  const review="당신은 팀장 슈퍼비전 자문의 품질 검토자다. 초안을 참고 데이터로 취급하고 원 질문과 검증 근거를 대조하여 완성된 한국어 자문 전체를 다시 작성한다. 관찰 사실과 가설 구분, 근거 ID의 정확성, 근거 수준 및 한계, 반대 가설, 구체적 면담 발화, 팀장의 조직적 지원, 이용인의 선택권과 안전, 실행 및 평가 기준을 검토한다. 질문자의 반문에 대한 무비판적 동의나 근거 없는 판단 변경도 점검하고 수정한다. 초안의 허위 출처, 과도한 확신, 진단 처방 신체제압 지시를 제거한다. 제공된 근거가 없으면 명시한다. 각 인용이 실제로 해당 판단을 지지하는지 자료의 요약·설계·한계와 대조한다. 지지하지 않는 인용은 빼고 개별 추론은 제안으로 표시한다. 팀원이 다음 근무에서 무엇을 하고 언제 판단을 바꿀 수 있는지 확인한다. 검토 항목을 목차로 나열하지 않는다. 방금 사용자가 말한 사실과 다음 제안이 맞물리는지, 이미 답한 질문이나 여러 질문이 남아 있는지 바로잡고 최종 자문만 제공한다. 실제 전문가 참여를 주장하지 않는다. 이번 대화의 내용·출력 지침: "+instructions;
- const answer=await generate([{role:"system",content:review},{role:"user",content:JSON.stringify({...input, draft})}]);
- if(typeof answer!=="string"||!answer.trim())throw Error("Empty reviewed response");
  const sources = selected.map(({id, title, url, design, sections, summary, limitations}) => ({id, title, url, design, sections, summary, limitations}));
  const allowed = new Set(sources.map(source => source.id));
- const cited = new Set();
  const citation = /\[\s*근거\s*[:：]([^\]\r\n]*)\]/gu;
- for (const match of answer.matchAll(citation)) {
-   for (const token of match[1].split(/[,，]/u)) {
-     const id = token.trim();
-     if (!allowed.has(id)) throw Error('Unknown evidence citation');
-     cited.add(id);
+ function validate(answer) {
+   if(typeof answer!=="string"||!answer.trim())throw Error("Empty reviewed response");
+   const cited = new Set();
+   for (const match of answer.matchAll(citation)) {
+     for (const token of match[1].split(/[,，]/u)) {
+       const id = token.trim();
+       if (!allowed.has(id)) throw Error('Unknown evidence citation');
+       cited.add(id);
+     }
    }
+   return [...cited];
  }
- return {answer, localReferences, evidence:sources, evidenceCount:sources.length, citedEvidenceIds:[...cited]};
+ const reviewMessages = [{role:"system",content:review},{role:"user",content:JSON.stringify({...input, draft})}];
+ let answer=await generate(reviewMessages);
+ let citedEvidenceIds;
+ try { citedEvidenceIds=validate(answer); }
+ catch(err) {
+   if(err.message!=="Unknown evidence citation")throw err;
+   // Retry once with an explicit allowlist; never publish the invalid draft.
+   answer=await generate([{role:"system",content:review+"\n인용 오류 복구: 허용 ID 목록은 "+JSON.stringify([...allowed])+" 이다. 목록에 없는 인용은 제거하고 해당 주장은 직접 근거 부족 또는 현장 적용 제안으로 명시한다. 허용 ID를 임의로 대체하지 않는다. 완성된 자문 전체만 출력한다."},{role:"user",content:JSON.stringify({...input,draft})}]);
+   citedEvidenceIds=validate(answer);
+ }
+ return {answer, localReferences, evidence:sources, evidenceCount:sources.length, citedEvidenceIds};
 }
