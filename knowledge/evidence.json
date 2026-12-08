@@ -509,6 +509,30 @@
       "verificationGrade": "B",
       "verificationScope": "한국연구재단 KCI 공식 서지 및 초록 확인; 전문 미검토",
       "verifiedDate": "2026-12-08"
+    },
+    {
+      "id": "kr-pbs-refusal-2022",
+      "title": "조정연·신윤희·윤주연(2022) 사회복지사들과 협력한 긍정적행동지원이 성인 발달장애인의 공격행동과 프로그램 참여거부행동에 미치는 효과",
+      "design": "성인 2명 단일대상 AB 설계, 4개월 초과",
+      "keywords": [
+        "활동거부",
+        "참여거부",
+        "프로그램참여거부",
+        "거부",
+        "공격",
+        "타해",
+        "기능평가",
+        "팀협력",
+        "PBS"
+      ],
+      "summary": "주간보호시설에서 사회복지사와 협력한 PBS를 성인 2명에게 4개월 넘게 적용했다. 팀 구성, 종사자 교육, 기능평가, 계획 수립, 직접관찰을 실시했다. 두 참여자 모두 도전행동 감소와 친사회적 행동 증가가 보고됐으나 대체행동의 변화는 크지 않았다.",
+      "limitations": "AB 설계와 소수 사례로 인과 추론에 제한이 있다. 공식 초록만 검증했으며 세부 지원 절차는 미확인이다. 거부 자체를 문제로 단정하거나 참여를 강제하는 근거가 아니다.",
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002882655",
+      "doi": "10.23944/Jsers.2022.09.61.3.3",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verificationScope": "KCI 공식 서지 및 초록 확인; 전문 미검토",
+      "verifiedDate": "2026-12-08"
     }
   ]
 }
