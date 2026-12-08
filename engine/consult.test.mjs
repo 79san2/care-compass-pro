@@ -31,3 +31,29 @@ test("valid reviewed citation does not trigger extra model call",async()=>{
  assert.equal(calls,2);
  assert.deepEqual(r.citedEvidenceIds,["a"]);
 });
+
+test("follow-up preserves user and prior question about the service user",async()=>{
+ const history=[{role:"user",content:"이용인이 활동 참여를 거부합니다."},{role:"assistant",content:"## 이어서 확인할 점\n이용자가 활동을 거부했을 때 무엇을 했나요?"}];
+ let calls=0;
+ await consult({question:"힘들어서 쉰다고 하면서 핸드폰만 봐요",history,evidence:{records:[]},policy:{},generate:async messages=>{
+   calls++;
+   const data=JSON.parse(messages[1].content);
+   assert.deepEqual(data.contextForSubject.userContext,[history[0].content]);
+   assert.equal(data.contextForSubject.priorQuestion,history[1].content);
+   assert.match(messages[0].content,/직전 확인 질문의 대상/);
+   assert.match(messages[0].content,/팀장이 질문한다고 해서 팀원이 자문 대상이라고 가정하지 않는다/);
+   if(calls===2)assert.match(messages[0].content,/초안이 대상자를 바꾸었다면/);
+   return "이용인의 휴식 선택을 존중하고 활동 지원을 조정합니다.";
+ }});
+ assert.equal(calls,2);
+});
+test("subject context also preserves staff supervision and allows explicit topic change",async()=>{
+ const history=[{role:"user",content:"팀원이 업무 소진을 호소합니다."},{role:"assistant",content:"팀원이 휴식시간에 어떤 행동을 하나요?"}];
+ await consult({question:"이번에는 이용인의 활동 거부를 이야기하고 싶어요.",history,evidence:{records:[]},policy:{},generate:async messages=>{
+   const data=JSON.parse(messages[1].content);
+   assert.equal(data.contextForSubject.userContext[0],history[0].content);
+   assert.match(data.question,/이용인/);
+   assert.match(messages[0].content,/명시적으로 새로운 대상이나 주제로 전환하면/);
+   return "새로운 이용인 자문";
+ }});
+});
