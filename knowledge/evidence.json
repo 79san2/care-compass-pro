@@ -607,6 +607,79 @@
       "verificationGrade": "B",
       "verificationScope": "KCI 공식 서지 및 초록 확인; PDF 전문 미확보",
       "verifiedDate": "2026-12-08"
+    },
+    {
+      "id": "health-challenging-cohort-2026",
+      "title": "신체 건강·감각 손상과 도전행동의 시간적 연관성 (BMJ Open, 2026)",
+      "doi": "10.1136/bmjopen-2025-111117",
+      "url": "https://bmjopen.bmj.com/content/16/7/e111117",
+      "design": "영국 일차의료 기록 인구 기반 종단 코호트 연구",
+      "keywords": [
+        "건강",
+        "통증",
+        "변비",
+        "수면",
+        "감각",
+        "시각",
+        "청각",
+        "뇌전증",
+        "자해",
+        "기능평가",
+        "도전행동"
+      ],
+      "summary": "기록된 도전행동 에피소드의 40.9%에서 새로 발생한 신체 건강 문제 또는 감각 손상과 시간적 연관성이 관찰되었다. 변비, 뇌전증, 통증, 시각·청각 손상, 대소변 실금, 수면 문제를 분석했다. 행동 변화 시 건강 상태도 평가할 근거이다.",
+      "limitations": "관찰 연구로 개별 행동의 원인이나 건강 문제 치료에 따른 행동 감소를 입증하지 않는다. 의료 기록 기반이며 국내 주간개별 지원에 직접 일반화할 수 없다.",
+      "verificationScope": "PubMed 공식 초록 및 BMJ Open/PMC 검색에서 확인 가능한 본문 일부; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "help-clinical-2018",
+      "title": "HELP for behaviours that challenge in adults with intellectual and developmental disabilities (2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29650741/",
+      "design": "캐나다 성인 지적·발달장애인 일차의료 임상 문헌고찰",
+      "keywords": [
+        "건강",
+        "감각",
+        "통증",
+        "환경",
+        "의사소통",
+        "기능평가",
+        "다학제",
+        "의료연계",
+        "도전행동"
+      ],
+      "summary": "성인 지적·발달장애인의 도전행동을 평가할 때 신체 건강, 환경과 지원, 생활 경험, 정신건강을 함께 검토하는 HELP 접근을 제안한다. 의료·작업치료·행동분석·언어치료·간호의 협력을 강조한다.",
+      "limitations": "임상 문헌고찰로 특정 중재 효과를 검증한 대조시험은 아니다. 제시된 사례를 독립적으로 검증된 실제 사례로 취급하지 않는다.",
+      "verificationScope": "PubMed 공식 초록 및 PMC 검색에서 확인 가능한 본문 일부; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "kr-staff-needs-review-2024",
+      "title": "김희진·정주영·나경은(2024) 장애인 복지서비스 제공기관 종사자 대상 성인 발달장애인 도전적 행동 중재 요구 관련 연구의 체계적 문헌분석",
+      "doi": "10.34262/kadd.2024.28.4.20",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003157493",
+      "design": "국내 연구 20편 체계적 문헌분석(조사 10, 질적 8, 실험 1, 혼합 1)",
+      "keywords": [
+        "종사자",
+        "슈퍼비전",
+        "소진",
+        "팀교육",
+        "매뉴얼",
+        "컨설팅",
+        "협력",
+        "조직차원",
+        "인식"
+      ],
+      "summary": "종사자 교육, 매뉴얼, 슈퍼바이저 및 외부 전문가 지원, 협력과 관계, 제도, 중재전략, 소진 회복, 종사자 인식 점검의 여덟 가지 요구 범주를 도출했다.",
+      "limitations": "요구와 경험을 중심으로 분석한 연구이며 특정 중재의 효과를 입증한 메타분석이 아니다.",
+      "verificationScope": "KCI 공식 서지 및 국문·영문 초록 확인; PDF 전문 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
     }
   ]
 }
