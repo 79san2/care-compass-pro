@@ -680,6 +680,96 @@
       "verification": "verified",
       "verificationGrade": "B",
       "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "jp-spitting-2020",
+      "title": "Hachiya·Takesaki(2020) 중증 신체·지적장애인의 침 뱉기 행동지원",
+      "doi": "10.24635/jsmid.45.3_279",
+      "url": "https://www.jstage.jst.go.jp/article/jsmid/45/3/45_279/_article/-char/en",
+      "design": "일본 사례연구, 식사 전 이동 상황 ABC 분석",
+      "keywords": [
+        "침뱉기",
+        "침",
+        "기능평가",
+        "이동",
+        "의사소통",
+        "관계",
+        "환경"
+      ],
+      "summary": "아침·저녁 식사 전 휠체어 이동 상황을 ABC 분석한 결과 사회적 관심을 얻는 기능을 가설로 설정했다. 언어적·시각적 상호작용 및 마사지 등을 제공한 후 침 뱉기가 관찰되지 않은 날이 증가했다고 보고했다.",
+      "limitations": "공식 초록 확인 수준. 연령, 대상 수, 기간, 효과 크기 및 개별 요소의 효과는 전문 확인 필요. 신체 접촉은 동의와 선호 확인이 전제이며 모든 침 뱉기에 관심 기능을 가정하지 않는다.",
+      "verificationScope": "J-STAGE 공식 서지 및 초록 직접 확인; PDF 공개 링크 존재, 전문 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "spitting-failed-2007",
+      "title": "Functional Analysis and Reduction of Inappropriate Spitting (2007)",
+      "doi": "10.1177/215416470704200107",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/215416470704200107",
+      "design": "최중증 지적장애 성인 여성 단일 사례",
+      "keywords": [
+        "침뱉기",
+        "침",
+        "기능평가",
+        "실패사례",
+        "건강",
+        "의료연계",
+        "가설"
+      ],
+      "summary": "초기 기술적 평가에서 사회적 관심 기능을 가정하여 중재했으나 침 뱉기 빈도 감소에 효과적이지 않았다. 초기 기능 가설에 고착되지 말고 재평가할 필요성을 보여준다.",
+      "limitations": "공식 출판사 검색 초록 일부 확인. 이후 건강 평가 및 치료 경과는 전문 확인 전 확정하지 않는다. 의료적 판단이나 약물 변경을 권고하는 근거로 쓰지 않는다.",
+      "verificationScope": "SAGE 공식 초록 검색 결과에서 대상과 초기 중재 실패 확인; 전문 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "repetitive-speech-2003",
+      "title": "Rehfeldt·Chambers(2003) 자폐성장애 성인의 반복발화 기능평가 및 중재",
+      "doi": "10.1901/jaba.2003.36-259",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1284439/",
+      "design": "자폐성장애·지적장애 성인 남성 단일 사례 기능분석 및 중재",
+      "keywords": [
+        "반복발화",
+        "반복언어",
+        "같은말",
+        "의사소통",
+        "기능평가",
+        "사회적관심",
+        "대체행동"
+      ],
+      "summary": "반복발화가 사회적 관심에 의해 유지된 사례였다. 적절한 언어 반응 차별강화와 반복발화에 대한 소거를 결합한 중재 후 반복발화가 감소했다고 보고했다.",
+      "limitations": "단일 사례이고 자연환경 일반화는 추가 연구 필요. 반복발화 자체를 문제로 규정하지 않으며 욕구·정서·의사소통 기능을 확인한다. 의사표현 무시나 일률적 소거를 권고하지 않는다.",
+      "verificationScope": "PubMed·PMC·Wiley 공식 검색 초록 및 서지 대조; 전문 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "pica-review-2011",
+      "title": "Identifying empirically supported treatments for pica in individuals with intellectual disabilities (2011)",
+      "doi": "10.1016/j.ridd.2011.07.042",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21862281/",
+      "design": "지적장애인 이식행동 중재 문헌고찰(1980~2011)",
+      "keywords": [
+        "이식행동",
+        "이물섭취",
+        "교구섭취",
+        "삼킴",
+        "섭취",
+        "건강",
+        "기능평가",
+        "감각",
+        "대체행동"
+      ],
+      "summary": "기존 단일대상 연구를 포함한 문헌을 검토한 결과 행동적 중재 및 강화와 반응 감소 절차를 결합한 중재의 근거가 확인되었다고 보고했다.",
+      "limitations": "오래된 문헌고찰이며 성인만을 대상으로 한 연구가 아니다. 구체적 절차 및 제한적 요소의 윤리·안전성은 전문 확인 필요. 이물 섭취 위험 시 의료적 평가와 안전을 우선하며 강압적 차단을 일반화하지 않는다.",
+      "verificationScope": "PubMed·출판사·대학 공식 검색 초록 및 DOI 대조; 전문 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
     }
   ]
 }
