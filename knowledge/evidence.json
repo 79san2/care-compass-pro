@@ -770,6 +770,101 @@
       "verification": "verified",
       "verificationGrade": "B",
       "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "sensory-review-2024",
+      "title": "Sensory approaches for adults with severe or profound and multiple learning disabilities (2024)",
+      "doi": "10.1177/03080226231208717",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12033442/",
+      "design": "중증·최중증 및 중복 지적장애 성인 감각지원 혼합방법 체계적 문헌고찰, 18편",
+      "keywords": [
+        "감각",
+        "감각추구",
+        "감각활동",
+        "감각환경",
+        "안정",
+        "스트레스",
+        "참여",
+        "의사소통",
+        "도전행동",
+        "작업치료"
+      ],
+      "summary": "감각적 접근을 검토한 연구에서 도전행동 및 스트레스 감소, 참여·주의·의사소통 개선이 보고되었다. 연구마다 접근법과 평가가 다르며 비언어적 반응 해석에 어려움이 있다.",
+      "limitations": "개별 감각 프로파일과 선호를 평가해야 하며 특정 활동의 효과나 지속성을 일반화할 수 없다. 감각 자극을 강제하지 않는다.",
+      "verificationScope": "PubMed·SAGE·PMC 공식 검색 결과의 초록 및 본문 발췌 대조; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "functional-communication-review-2023",
+      "title": "Scoping review on communication systems used by adults with severe/profound intellectual disability for functional communication (2023)",
+      "doi": "10.1111/jar.13133",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37341439/",
+      "design": "중증·최중증 지적장애 성인 기능적 의사소통 범위 문헌고찰",
+      "keywords": [
+        "AAC",
+        "의사소통",
+        "기능적의사소통",
+        "거부",
+        "선택",
+        "도움요청",
+        "그림카드",
+        "종사자교육"
+      ],
+      "summary": "의사소통 도구의 접근성과 가용성, 상대방의 지식과 태도, 지원인력 교육 등이 기능적 의사소통의 촉진 또는 방해 요인으로 확인되었다.",
+      "limitations": "범위 문헌고찰로 특정 FCT 절차의 효과를 비교 검증한 연구는 아니다. 이용인의 개별 의사소통 방식과 거부 의사를 존중한다.",
+      "verificationScope": "PubMed 및 Wiley 공식 검색 결과의 초록·본문 발췌 확인; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "active-support-meta-2018",
+      "title": "Flynn 외(2018) 성인 지적장애인 주거환경 Active Support 효과 체계적 문헌고찰 및 메타분석",
+      "doi": "10.1111/jar.12491",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10122673/",
+      "design": "메타분석 14편 및 이해관계자 경험 서술 종합 10편",
+      "keywords": [
+        "활동",
+        "참여",
+        "활동거부",
+        "의미있는활동",
+        "선택",
+        "능동적지원",
+        "종사자교육",
+        "지원환경"
+      ],
+      "summary": "종사자 교육 6개월 후 활동 참여에 유의한 효과가 관찰되었고 연구 설계별 효과크기가 달랐다(d=0.33, 95% CI 0.10~0.50; Tau-U=0.95, 95% CI 0.64~1.25).",
+      "limitations": "주거서비스 연구로 주간개별 서비스에 직접 일반화할 수 없다. 서로 다른 효과크기 지표는 직접 비교하지 않으며 참여 강요를 정당화하지 않는다.",
+      "verificationScope": "PubMed·Wiley·UCL 대학 저장소 공식 검색 결과 초록 확인; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
+    },
+    {
+      "id": "self-determination-review-2023",
+      "title": "중증·최중증 지적장애인의 자기결정권 증진 체계적 문헌고찰 및 메타분석 (2023)",
+      "doi": "10.1111/jir.13036",
+      "url": "https://research.tilburguniversity.edu/en/publications/promoting-self-determination-of-persons-with-severe-or-profound-i/",
+      "design": "76편 체계적 문헌고찰, 유사 중재 4편 메타분석",
+      "keywords": [
+        "자기결정",
+        "선택",
+        "거부",
+        "권리",
+        "인권",
+        "의사결정지원",
+        "참여",
+        "환경",
+        "삶의질"
+      ],
+      "summary": "선택, 독립성, 문제해결, 의미 있는 활동과 관계, 지원된 의사결정 등을 대상으로 다양한 지원을 검토했다. 연구의 이질성으로 유사 중재 4편만 메타분석에 포함되었다.",
+      "limitations": "특정 자기결정 지원법의 효과를 모든 최중증 성인에게 일반화하기 어렵다. 지원자의 편의보다 당사자의 선호를 확인하고 선택 결과를 존중한다.",
+      "verificationScope": "PubMed·Wiley·Tilburg 대학 공식 검색 결과 초록 및 본문 발췌 확인; 전체 전문 및 PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-10"
     }
   ]
 }
