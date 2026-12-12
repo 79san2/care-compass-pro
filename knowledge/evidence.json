@@ -1015,6 +1015,78 @@
       "verification": "verified",
       "verificationGrade": "B",
       "verifiedDate": "2026-12-12"
+    },
+    {
+      "id": "ist-id-2022",
+      "title": "Hassiotis 외(2022) 도전행동 성인 지적장애인의 지역사회 집중지원팀 IST-ID 혼합연구",
+      "doi": "10.3310/CHDC1642",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36378807/",
+      "design": "NIHR 혼합방법 연구, 21개 팀 성인 226명, 9개월 관찰 비교 및 이해관계자 면담",
+      "keywords": [
+        "가정방문",
+        "가족",
+        "집중지원",
+        "전문지원단",
+        "지역사회",
+        "위기예방",
+        "행동지원",
+        "협력",
+        "전이",
+        "다학제"
+      ],
+      "summary": "독립형 및 기존 서비스 강화형 집중지원팀 양쪽에서 9개월 후 도전행동 감소가 관찰되었으나 모델 간 차이는 통계적으로 유의하지 않았다. 실제 서비스 과정에는 가정방문 행동평가, 위험평가, 지원계획 조정 등이 포함되었다.",
+      "limitations": "비무작위 관찰연구이며 일반 서비스 단독 대조군이 없다. 가정방문 자체의 효과를 분리할 수 없고 국내 통합돌봄 사업으로 직접 일반화하지 않는다.",
+      "verificationScope": "PubMed/NIHR 공식 공개 보고서 요약 및 NCBI Bookshelf 서비스 과정 장 검색 발췌 확인; CC BY 4.0 표시 확인; PDF 미저장",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-12"
+    },
+    {
+      "id": "pimd-staff-communication-2024",
+      "title": "Ware 외(2024) 최중증 지적·중복장애 아동과 성인의 의사소통 향상을 위한 종사자 교육 체계적 문헌고찰",
+      "doi": "10.1111/jar.13201",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38332474/",
+      "design": "체계적 문헌고찰 13편, 아동 및 성인 포함",
+      "keywords": [
+        "의사소통",
+        "AAC",
+        "비언어적표현",
+        "상호작용",
+        "관계",
+        "종사자교육",
+        "슈퍼비전",
+        "반응성"
+      ],
+      "summary": "매뉴얼 기반 및 맞춤형 종사자 교육이 의사소통과 반응성 향상에 도움이 될 가능성이 보고되었다. 이용인의 비언어적 신호에 반응하는 지원자 역할을 검토한다.",
+      "limitations": "질 높은 평가 연구가 적고 표본 크기, 중재 강도, 실행 충실도에 한계가 있었다. 성인만의 효과나 특정 교육법의 효과를 확정하지 않는다.",
+      "verificationScope": "PubMed 공식 검색 결과의 서지·초록 및 Wiley 공식 검색 본문 발췌 확인; 직접 열기 접근 제한; PDF 미저장",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-12"
+    },
+    {
+      "id": "community-qol-review-2019",
+      "title": "성인 지적장애인의 지역사회 전이와 삶의 질: 체계적 문헌고찰 (2019)",
+      "doi": "10.1136/bmjopen-2018-025735",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6502057/",
+      "design": "체계적 문헌고찰 13편, 양적·질적·혼합연구 및 사례 포함",
+      "keywords": [
+        "전이",
+        "전이지원",
+        "지역사회",
+        "삶의질",
+        "자기결정",
+        "환경",
+        "관계",
+        "가족",
+        "지원연속성"
+      ],
+      "summary": "시설에서 지역사회 생활로 이동한 성인의 삶의 질 향상이 1년 이내 및 이후에도 관찰되었다. 지원인력과 일과 변화, 의사소통 지원 부족, 가족 접촉 및 지역 접근성 제약 등의 어려움도 보고되었다.",
+      "limitations": "주거 이전 연구이며 주간개별 서비스 종료 후 전이와 동일하지 않다. 연구 설계와 환경이 다양하며 모든 개별 이용인의 개선을 보장하지 않는다.",
+      "verificationScope": "BMJ Open 공식 검색 초록 및 PMC 공식 본문 검색 발췌 확인; 전체 전문·PDF 미확보",
+      "verification": "verified",
+      "verificationGrade": "B",
+      "verifiedDate": "2026-12-12"
     }
   ]
 }
