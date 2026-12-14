@@ -57,6 +57,30 @@
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
       "originalStored": false
+    },
+    {
+      "id": "functional-analysis-2014",
+      "title": "Delgado-Casas 외(2014) 최중증 지적장애 성인 4명의 도전행동 기능분석",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25375028/",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "risk-indices-2017",
+      "title": "Bowring 외(2017) 성인 지적장애인 도전행동 위험요인 인구집단 연구",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27878840/",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "sensory-selfinjury-2003",
+      "title": "O’Reilly 외(2003) 최중증 지적장애인의 자해와 감각지원 사례",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12971127/",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
     }
   ]
 }
