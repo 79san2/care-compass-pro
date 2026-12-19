@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "원문 확인 및 저장 대기 목록. 자문 근거로 자동 사용하지 않음.",
+  "description": "원문 검토 이력. pending_fulltext는 원문 확인 대기, verified_protocol_only는 설계만 확인한 연구계획서, verified_in_evidence는 동일 ID로 evidence.json에 반영한 자료. 이 목록 자체는 자문에 사용하지 않음. originalStored는 PDF 보관 여부.",
   "records": [
     {
       "id": "ntd-2017-1",
@@ -28,33 +28,33 @@
     },
     {
       "id": "pbs-protocol-2014",
-      "title": "PBS 종사자 교육 연구설계",
+      "title": "Hassiotis 외(2014) 성인 PBS 종사자 교육 군집 무작위시험 계획서",
       "url": "https://doi.org/10.1186/s12888-014-0219-6",
-      "status": "pending_fulltext",
+      "status": "verified_protocol_only",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": true
     },
     {
       "id": "pbs-adults-2020",
-      "title": "성인 PBS 지원 관련 연구 후보",
+      "title": "Strydom 외(2020) 지적장애와 자폐가 함께 있는 성인의 긍정적 행동지원 교육 결과",
       "url": "https://doi.org/10.1186/s12888-020-02577-1",
-      "status": "pending_fulltext",
+      "status": "verified_in_evidence",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": true
     },
     {
       "id": "pbs-experience-2025",
-      "title": "PBS 지원 경험 관련 연구 후보",
+      "title": "Hewitt·Codd·Langdon(2025) 긍정적 행동지원을 받은 당사자·가족·종사자의 경험",
       "url": "https://doi.org/10.1111/jppi.70032",
-      "status": "pending_fulltext",
+      "status": "verified_in_evidence",
       "eligibleForConsultation": false,
       "originalStored": false
     },
     {
       "id": "ggwf-2017",
-      "title": "경기복지재단 도전행동 관련 조사자료",
+      "title": "이병화 외(2017) 발달장애인의 도전적 행동에 대한 대응 및 지원방안 연구",
       "url": "https://ggwf.gg.go.kr/archives/33345",
-      "status": "pending_fulltext",
+      "status": "verified_in_evidence",
       "eligibleForConsultation": false,
       "originalStored": false
     },
@@ -68,11 +68,11 @@
     },
     {
       "id": "risk-indices-2017",
-      "title": "Bowring 외(2017) 성인 지적장애인 도전행동 위험요인 인구집단 연구",
+      "title": "Bowring 외(2017) 성인 지적장애인의 의사소통·낮활동 참여와 도전행동의 관련성",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27878840/",
-      "status": "pending_fulltext",
+      "status": "verified_in_evidence",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": true
     },
     {
       "id": "sensory-selfinjury-2003",
