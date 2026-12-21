@@ -8,7 +8,9 @@
       "url": "https://ntd.or.kr/reference/424",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문 접근 경로 재확인 필요"
     },
     {
       "id": "ntd-2018-3",
@@ -16,7 +18,9 @@
       "url": "https://ntd.or.kr/reference/426",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문 접근 경로 재확인 필요"
     },
     {
       "id": "ntd-2019-4",
@@ -24,7 +28,9 @@
       "url": "https://ntd.or.kr/reference/428",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문 접근 경로 재확인 필요"
     },
     {
       "id": "pbs-protocol-2014",
@@ -64,7 +70,9 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/25375028/",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
     },
     {
       "id": "risk-indices-2017",
@@ -80,7 +88,9 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/12971127/",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
     },
     {
       "id": "kr-policy-2025",
@@ -88,7 +98,9 @@
       "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003297053",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
     },
     {
       "id": "kr-priority-2025",
@@ -96,15 +108,17 @@
       "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003196772",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
     },
     {
       "id": "kr-staff-emotions-2025",
       "title": "김미옥·김고은·정은혜(2025) 발달장애인의 도전행동을 지원하는 종사자의 감정 예측요인: 의사결정나무 분석을 활용하여",
       "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003247634",
-      "status": "pending_fulltext",
+      "status": "verified_in_evidence",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": true
     },
     {
       "id": "kr-day-service-2025",
@@ -112,7 +126,9 @@
       "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003286222",
       "status": "pending_fulltext",
       "eligibleForConsultation": false,
-      "originalStored": false
+      "originalStored": false,
+      "lastChecked": "2026-12-21",
+      "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
     }
   ]
 }

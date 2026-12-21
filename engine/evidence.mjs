@@ -2,9 +2,16 @@
 const fieldTerms = [
   [/(?:옷(?:소매|자락|깃|감)?|의복|티셔츠|셔츠|바지|소매)(?:을|를|이|가|도|만|은|는)?\s*(?:(?:자꾸|계속|반복해서|손으로|잡아)\s*){0,2}(?:찢|뜯)/u, ['기능평가', '옷찢기']],
   [/침(?:을)?\s*(?:(?:자꾸|계속|반복해서)\s*)?뱉/u, ['기능평가', '침뱉기']],
-  [/(?:물건|기물|교구|가구)(?:을|를)?\s*(?:(?:자꾸|계속)\s*)?(?:부수|부숴|깨뜨|던지|던져|파손)|소리(?:를)?\s*(?:지르|질러)|반복\s*발화|같은\s*말(?:을)?\s*반복/u, ['기능평가']],
-  [/(?:머리|머리를|이마를)\s*(?:벽에\s*)?(?:찧|박)|자해|자상행동/u, ['기능평가', '자해']],
-  [/때리|때려|타해|공격행동/u, ['기능평가', '공격']],
+  [/(?:물건|물품|가구|기물|유리(?:창|문)?|창문|문|교구|장난감|의자|책상)(?:을|를|이|가)?\s*(?:(?:자꾸|계속|세게|반복해서|바닥에|벽에)\s*){0,2}(?:부수|부숴|깨뜨|깨트|깨요|깹|깼|던지|던져|파손|망가뜨|내리치)|기물\s*파손|물건\s*파손/u, ['기능평가','파손']],
+  [/(?:유리(?:창|문)?|창문)(?:을|를)?\s*(?:(?:계속|자꾸)\s*)?(?:깨|깼|깹|부수|부숴|파손)/u, ['유리파손']],
+  [/(?:소리|고함|비명)(?:을|를)?\s*(?:(?:계속|자꾸|크게|갑자기)\s*)?(?:지르|질러|질렀|지름|질러대|지른|쳐요|칩)|큰\s*소리로\s*(?:화|외쳐|외치|소리)|고함치/u, ['기능평가','소리지르기']],
+  [/반복\s*(?:발화|언어|질문)|(?:질문|말)(?:을|를)?\s*(?:계속\s*)?반복|(?:같은|똑같은|하던)\s*(?:말|질문|이야기)(?:을|를|만)?\s*(?:자꾸|계속|또|반복|여러\s*번)|(?:같은\s*(?:것|걸|내용)(?:을)?\s*)?(?:계속|자꾸|반복해서)\s*(?:물어|묻|질문)/u, ['기능평가','반복발화']],
+  [/같은\s*요구를?\s*(?:계속|반복)|직원(?:을)?\s*(?:지명|계속\s*확인)|문을\s*(?:다시|계속)\s*열어/u, ['기능평가','반복요구']],
+  [/(?:머리|이마)(?:를)?\s*(?:(?:바닥|벽|책상)에\s*)?(?:찧|박|부딪|때)|자해|자상행동|(?:자기|본인|자신의)\s*(?:손(?:등|목)?|팔)(?:을|를)?\s*(?:깨물|물어|때리|때려)|벽에\s*머리(?:를)?\s*(?:찧|박|부딪)/u, ['기능평가','자해']],
+  [/(?:때리|때려|때렸|밀쳐|꼬집|할퀴|할켜|발로\s*차|타해|공격\s*행동)|(?:직원|선생님|다른\s*사람|옆사람|동료)(?:의)?\s*(?:손|팔)?(?:을|를)?\s*(?:물어|깨물|밀어|붙잡)/u, ['기능평가','공격']],
+  [/(?:활동|장소)\s*전환|(?:이동|전환)(?:을|를)?\s*(?:거부|할\s*때|하려|하기\s*싫|안\s*해|시(?:에|마|간|\s|$))|(?:장소|활동|방)(?:를|을)?\s*(?:바꿀|바꾸|옮기|옮길)|(?:다음\s*활동|다른\s*방)(?:으)?로\s*(?:갈|가|넘어|이동)|(?:차|차량|버스)에서\s*(?:안\s*내|내리기\s*싫|내리길\s*거부)/u, ['기능평가','활동전환']],
+  [/(?:교구|종이|장난감|비닐|이물질?|물건|스펀지|고무|돌멩이|지우개|흙|비누|플라스틱|크레파스|옷조각)(?:을|를|도)?\s*(?:(?:자꾸|계속|씹어|뜯어|주워|입에\s*넣고)\s*){0,2}(?:삼[키켰켜킵킴]|먹|집어먹|씹|입(?:안에|에)\s*(?:넣|가져|대|물))|비식품\s*섭취|이식\s*행동|이물질?\s*섭취|교구\s*섭취/u, ['기능평가','이물섭취']],
+  [/(?:무단|위험|장소|활동실|시설|자리)\s*이탈|뛰쳐\s*나|(?:갑자기|혼자|몰래)\s*(?:문을\s*열고\s*)?(?:밖으로|도로로|차도로|건물\s*밖으로|활동실에서)?\s*(?:달려\s*나|나가|나갔|뛰어\s*(?:나|가|들))|(?:차도|도로)로\s*뛰/u, ['기능평가','위험이탈']],
   [/참여(?:를)?\s*(?:거부|안\s*해)|안\s*하겠|하기\s*싫|쉬고\s*싶|쉬려고/u, ['거부']],
   [/번아웃|번아우트|소진|지쳐|지쳤|지치|업무\s*부담/u, ['소진']],
   [/팀\s*(?:내|회의|협력|갈등|소통|분위기)|팀원\s*(?:간|끼리)/u, ['팀']],
@@ -21,7 +28,16 @@ function searchText(value) {
     if (/법령|법적근거|근거법|법률|조문/u.test(compact)) terms.add('통합돌봄법령');
     if (/대상|자격|선정기준|신청기준/u.test(compact)) terms.add('통합돌봄대상');
   }
+  if (terms.has('자해') && /(?:머리|이마|자기|본인|자신의).{0,12}때[려리]/u.test(compact)
+      && !/(?:다른사람|직원|동료|상대|타해|공격행동)/u.test(compact)) terms.delete('공격');
   if (/이동|보행/u.test(text) && (terms.has('공격') || text.includes('공격'))) terms.add('이동중공격');
+  if (terms.has('파손') && /던[져지]/u.test(compact)) terms.add('물건던지기');
+  if (/파손행동|기물파괴|물건파괴|물건부수기|교구파손|물품파손/u.test(compact)) { terms.add('기능평가'); terms.add('파손'); }
+  if (terms.has('활동전환') && terms.has('자해')) terms.add('전환시자해');
+  if (terms.has('활동전환') && /거부|싫|안내|안해/u.test(compact)) terms.add('이동거부');
+  if (terms.has('공격') && /기다|대기중|대기시간/u.test(compact)) terms.add('대기중공격');
+  if (/꼬집/u.test(compact)) terms.add('꼬집기');
+  if (terms.has('침뱉기') && /이동/u.test(compact)) terms.add('이동중침뱉기');
   return { compact, terms };
 }
 
@@ -35,6 +51,8 @@ function relevance(record, query) {
     if (key === '소진' && !query.compact.includes(key) && record.sourceType !== 'guideline'
         && !record.title?.includes(key)) continue;
     // Avoid substring matches on 팀원/팀장 and 아침/침대. Spitting has its own term.
+    if (key === '파손' && !query.terms.has(key)) continue;
+    if (key === '이탈' && !query.terms.has('위험이탈')) continue;
     if (key === '침' || (key === '팀' && !query.terms.has(key))) continue;
     // A single clothing observation can match several spellings of the same term.
     if (query.terms.has('옷찢기') && key !== '옷찢기' && /^옷(?:을)?찢/u.test(key)) continue;
@@ -43,9 +61,41 @@ function relevance(record, query) {
   return score;
 }
 
-export function selectEvidence(records, question, earlierTopics) {
+function priority(record, query) {
+  if (query.terms.has('파손') && record.keywords?.includes('대기중공격')) return 1;
+  if ((query.terms.has('자해') || query.terms.has('공격')) && record.keywords?.includes('복합기능')) return 1;
+  return 0;
+}
+
+// Only pass the relevant, reviewed page summaries to both generation steps.
+// Keep the article ID stable. Never merge findings across participants.
+function withPassages(record, current, prior) {
+  const { passages, ...source } = record;
+  if (!passages?.length) return record;
+  const rank = query => passages.map(p => ({ p, score: relevance(p, query) }))
+    .filter(x => x.score).sort((a,b) => b.score - a.score).map(x => x.p);
+  let picked = rank(current);
+  for (const query of [...prior].reverse()) {
+    if (picked.length) break;
+    picked = rank(query);
+  }
+  if (!picked.length && passages[0].location.startsWith('PDF ')) picked = [passages[0]];
+  if (!picked.length) return source;
+  const notes = picked.slice(0, 2);
+  // Only point directly to PDFs with a verified matching pagination.
+  const page = notes[0].location.match(/^PDF (\d+)쪽$/u)?.[1];
+  if (page && record.pdfUrl?.startsWith('https://')) source.url = record.pdfUrl + '#page=' + page;
+  return {
+    ...source,
+    sections: '본문 확인 · ' + notes.map(p => p.location).join(' / '),
+    summary: notes.map(p => p.location + ' — ' + p.finding).join('\n'),
+  };
+}
+
+export function selectEvidence(records, question, earlierTopics = []) {
   const current = searchText(question);
-  const prior = earlierTopics.map(searchText);
+  const prior = /새(?:로운)?\s*사례|다른\s*(?:이용인|사례|대상자)|이전\s*(?:질문|사례)은?\s*잊/u.test(question)
+    ? [] : earlierTopics.map(searchText);
   const ranked = records.filter(r => r.verification === 'verified' && ['A', 'B'].includes(r.verificationGrade)
     && r.summary && typeof r.url === 'string' && r.url.startsWith('https://')).map(record => ({
       record,
@@ -56,6 +106,7 @@ export function selectEvidence(records, question, earlierTopics) {
   return ranked.filter(item => item.current || (item.prior && (!currentHasMatch || item.record.sourceType !== 'normative')))
     .sort((a, b) => b.current - a.current || b.prior - a.prior
       || Number(b.record.sourceType === 'guideline') - Number(a.record.sourceType === 'guideline')
-      || Number(b.record.verificationGrade === 'A') - Number(a.record.verificationGrade === 'A'))
-    .slice(0, 8).map(item => item.record);
+      || Number(b.record.verificationGrade === 'A') - Number(a.record.verificationGrade === 'A')
+      || priority(b.record, current) - priority(a.record, current))
+    .slice(0, 8).map(item => withPassages(item.record, current, prior));
 }

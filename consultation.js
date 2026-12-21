@@ -44,6 +44,7 @@ function clearDirect() {
   setConversationMode(false);
   pendingQuestion = false;
   refreshKeyState();
+  if (direct('caseLibrary')) direct('caseLibrary').open = false;
   directHistory.length = 0;
   direct('directChat').replaceChildren();
   direct('directQuestion').value = '';

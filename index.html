@@ -32,6 +32,16 @@
 #voiceStatus { margin: .25rem 0; }
 #voiceStatus:empty { display: none; }
 #case .send-actions .primary { flex: 1 1 9rem; width: auto; }
+#caseLibrary {border-top:1px solid #d9e7e3;margin:.7rem 0; padding:.4rem 0;overflow-wrap:anywhere}
+#caseLibrary>summary {font-weight:700;color:#145e55;padding:.4rem 0}
+#caseTopics {display:flex;gap:.45rem;flex-wrap:wrap;margin:.65rem 0}
+#caseTopics button {font-size:.92rem;margin:0;color:#185a51;padding:.45rem .72rem;background:#ecf5f2;border:1px solid #cfe3dc;border-radius:1rem}
+#caseTopics button[aria-pressed=true]{color:white;background:#165b53;border-color:#165b53}
+#caseMatches summary{line-height:1.5;font-weight:600;cursor:pointer}
+#caseMatches details{padding:.45rem 0;margin:.3rem 0;border:0;border-bottom:1px solid #daebe7}
+#caseMatches p {line-height:1.65;white-space:pre-line}
+#caseMatches a {display:inline-block;color:#12665b;padding:.4rem 0;text-decoration:underline}
+#caseMatches .caseLimit {color:#77471c}
 </style><main><header><small style="color:#c5e5dd">발달장애인 전문 실천지원 · 시제품 v1.2</small><h1>돌봄나침반 PRO</h1>행동 너머의 사람을 이해하다.</header><section><nav aria-label="주요 메뉴"><a href="#case">심층</a><a href="#register">자료</a><a href="#case" onclick="setTimeout(()=>{const q=document.getElementById('directQuestion');q.placeholder='이전 자문 이후 변화나 추가 질문을 입력하세요.';q.focus();},0)">재자문</a></nav></section><section id="case">
 <h2 id="conversationHeading">어떤 어려움이 있으신가요?</h2>
 <p id="conversationIntro">현장의 고민을 자유롭게 작성해 주세요. 실명, 기관명 등 식별정보는 제외하세요.</p>
@@ -52,6 +62,13 @@
     <button type="button" data-prompt="앞에서 제안한 지원을 해 본 뒤 무엇을 관찰하고 기록하면 좋을까요?">관찰할 점</button>
     <button type="button" data-prompt="여기까지 이야기한 사실과 다음에 해볼 일을 짧게 정리해 주세요.">여기까지 정리</button>
   </div>
+</details>
+<details id="caseLibrary">
+  <summary>행동별 사례와 연구 근거 보기</summary>
+  <small>인증키 없이 볼 수 있습니다. 입력한 질문은 이 기기에서만 검색합니다.</small>
+  <div id="caseTopics" aria-label="연구 주제"></div>
+  <small id="caseCount" role="status"></small>
+  <div id="caseMatches"></div>
 </details>
 <details id="connectionSettings"><summary>인증 및 연결 설정</summary>
 <form id="accessForm"><label for="personalKey">개인용 인증키</label>
@@ -80,6 +97,64 @@ function loadBaseline() {
   }
   return baselinePromise;
 }
+// Public evidence lookup. No chat, keys or device files go to the network here.
+const libraryPanel = get('caseLibrary');
+const topics = [
+ ['내 질문으로 찾기', ''], ['자해', '머리를 벽에 찧어요 자해'], ['타해', '타해 직원을 때려요'],
+ ['물건 파손', '교구를 부숴요 유리창을 깨요'], ['침 뱉기', '침을 뱉어요'],
+ ['반복 발화', '같은 말을 반복하고 같은 질문을 계속 해요'], ['큰 소리', '소리를 질러요'],
+ ['이동 거부', '이동을 거부해요 활동 전환'], ['이탈', '밖으로 뛰쳐나가요'],
+ ['이물 섭취', '교구를 삼켜요'], ['옷 찢기', '옷을 찢어요'], ['불안과 통증', '불안인지 통증인지'],
+ ['종사자 지원', '팀원이 다쳤어요 종사자 상해 경험'], ['교육 효과', 'PBS 교육 효과와 실행 충실도'],
+ ['낮활동 참여', '낮활동 참여 기회와 의사소통의 어려움'],
+];
+let lookupSequence=0;
+const block=(type, value)=>{const element=document.createElement(type);element.textContent=value;return element;};
+async function showTopic(index) {
+  const request = ++lookupSequence;
+  const [label, term] = topics[index];
+  const query = term || get('directQuestion').value.trim();
+  const output = get('caseMatches'), state = get('caseCount');
+  output.replaceChildren();
+  Array.from(get('caseTopics').children).forEach((b,i)=>b.setAttribute('aria-pressed', String(i===index)));
+  if (!query) {state.textContent='위에 질문을 적고 내 질문으로 찾기를 누르거나 주제를 선택해 주세요.';return;}
+  state.textContent='관련 근거를 찾고 있습니다.';
+  try {
+    const [{selectEvidence}, records] = await Promise.all([import('./engine/evidence.mjs'), loadBaseline()]);
+    if (request !== lookupSequence || !libraryPanel.open) return;
+    if (!records) throw Error();
+    const matches = selectEvidence(records,query,[]);
+    state.textContent = matches.length ? label+' · 관련 자료 '+matches.length+'건 · 제목을 누르면 결과와 한계가 보입니다.'
+      : '일치하는 자료가 없습니다. 관찰한 행동을 구체적으로 적거나 다른 주제를 선택해 주세요.';
+    for (const ref of matches) {
+      const details=document.createElement('details');
+      details.className='cited-source';
+      details.append(block('summary',ref.title),block('small',[ref.design,ref.sections].filter(Boolean).join(' · ')),block('p',ref.summary));
+      if (ref.limitations) {
+        const note=block('p','적용 한계 · '+ref.limitations);
+        note.className='caseLimit';details.append(note);
+      }
+      const link=block('a',ref.url.includes('.pdf#page=')?'해당 PDF 쪽 열기 ↗':'출처 열기 ↗');
+      link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
+      details.append(link);output.append(details);
+    }
+  } catch {
+    if(request===lookupSequence) state.textContent='자료를 불러오지 못했습니다. 연결 후 주제를 다시 눌러 주세요.';
+  }
+}
+for (const [index,[label]] of topics.entries()) {
+  const button=block('button',label);button.type='button';button.addEventListener('click',()=>showTopic(index));
+  get('caseTopics').append(button);
+}
+libraryPanel.addEventListener('toggle',()=>{
+  if(libraryPanel.open)showTopic(0);
+  else {lookupSequence++;get('caseMatches').replaceChildren();get('caseCount').textContent='';}
+});
+get('directQuestion').addEventListener('input',()=>{
+  if(libraryPanel.open && get('caseTopics').firstElementChild.getAttribute('aria-pressed')==='true'){
+    lookupSequence++;get('caseMatches').replaceChildren();get('caseCount').textContent='내 질문으로 찾기를 눌러 새로 검색하세요.';
+  }
+});
 let fileHash='';let fileEpoch=0;let reading=false;
 get('researchFile').onchange=async()=>{const epoch=++fileEpoch;fileHash='';reading=false;const file=get('researchFile').files[0],status=get('researchStatus');get('researchTitle').value='';get('researchText').value='';get('researchUrl').value='';if(!file)return;if(!/\.(pdf|txt|md)$/i.test(file.name)||file.size>(/\.pdf$/i.test(file.name)?15000000:120000)){status.textContent='PDF 최대 15MB, TXT·MD 최대 120KB입니다.';get('researchFile').value='';return;}reading=true;try{const bytes=await file.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');let body;if(/\.pdf$/i.test(file.name)){status.textContent='PDF 본문 인식 중';const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';const doc=await pdfjs.getDocument({data:bytes,isEvalSupported:false}).promise;try{if(doc.numPages>150)throw Error('PDF 페이지 제한 150쪽');const pages=[];let length=0;for(let n=1;n<=doc.numPages;n++){if(epoch!==fileEpoch)return;const page=await doc.getPage(n);const content=await page.getTextContent();const t=content.items.map(x=>x.str||'').join(' ');length+=t.length;if(length>30000)throw Error('본문 30,000자 제한');pages.push(t);page.cleanup();}body=pages.join('\n');}finally{await doc.destroy();}}else body=new TextDecoder('utf-8',{fatal:true}).decode(bytes);if(epoch!==fileEpoch)return;if(body.length>30000||!body.trim())throw Error();fileHash=hash;get('researchTitle').value=file.name.replace(/\.[^.]+$/,'').slice(0,300);get('researchText').value=body;reading=false;get('researchForm').requestSubmit();}catch{if(epoch===fileEpoch){get('researchFile').value='';status.textContent='파일을 읽지 못했습니다. PDF는 텍스트가 있는 문서 150쪽·30,000자까지, TXT·MD는 UTF-8 문서를 지원합니다. 파일을 다시 선택해 주세요.';}}finally{if(epoch===fileEpoch)reading=false;}};
 
