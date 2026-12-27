@@ -38,6 +38,42 @@ function searchText(value) {
   if (terms.has('공격') && /기다|대기중|대기시간/u.test(compact)) terms.add('대기중공격');
   if (/꼬집/u.test(compact)) terms.add('꼬집기');
   if (terms.has('침뱉기') && /이동/u.test(compact)) terms.add('이동중침뱉기');
+  // A preferred device is not proof of either refusal or a clinical issue.
+  const device = /(?:스마트폰|스마트기기|휴대폰|핸드폰|휴대전화|태블릿|아이패드|유튜브|동영상|영상만|폰만|폰을)/u;
+  const technical = /(?:충전|수리|고장|구매|구입|기기변경|개통|화면파손|전화번호|비용결제|요금제|앱설치|어플설치|다운로드)/u;
+  const using = device.test(compact) && !technical.test(compact);
+  const stopping = /(?:그만|끄자|끄라|끄면|꺼달|꺼야|꺼버|끄는|끊으|끊기|종료|중단|끝내|끝나|마치|마칠|마무리|내려놓|돌려달|반납|시간이다|시간제한|치우|뺏|빼앗)/u;
+  if (using) {
+    terms.add('디지털이용');
+    terms.add('기기사용목적');
+    if (/유튜브|영상/u.test(compact)) terms.add('영상선호');
+    if (stopping.test(compact)) {
+      terms.add('기기종료');
+      terms.add('선호활동종료');
+      terms.add('활동전환');
+    }
+  }
+  if (/(?:선호|좋아하|하던|즐기던|놀이|산책|활동을|프로그램을)/u.test(compact) && stopping.test(compact) && !/서비스종료|이용종료/u.test(compact)) {
+    terms.add('선호활동종료');
+    terms.add('활동전환');
+  }
+  if (/예고해|타이머|시각일정|그림일정/u.test(compact) || (terms.has('활동전환') && /미리알려|미리말해|미리얘기/u.test(compact))) terms.add('전환예고');
+  if (/(?:활동|수업|과제|프로그램|참여|산책|외출|작업)(?:을|를|에|은|는|하기|하기를)?(?:전혀|계속|자꾸|모두|다|하고)?(?:참여를?)?(?:거절|거부|하지않|안하|안해|안함|안한|않겠|싫|하기싫|참여하지않)|(?:아무것도|아무활동도)(?:안하|안해|하기싫)|참여하고싶지않/u.test(compact)) {
+    terms.add('활동거부');
+    terms.add('참여거절');
+    terms.add('거부');
+  }
+  if (/순서를?.{0,6}(?:선택|고르|정하|바꾸|정해)|활동순서|먼저할지/u.test(compact)) terms.add('순서선택');
+  if (/좋아하는(?:것|활동|프로그램|일|거)만|선호하는(?:것|활동|거)만|(?:둘다|선택지).{0,4}(?:싫|거절|거부)/u.test(compact)) terms.add('과제선호');
+  if (/피곤해|피로해|피로감|지쳐서쉬|힘들어서쉬|쉬고싶|쉬겠다고|쉬고있/u.test(compact) && !/직원|팀원|종사자/u.test(compact)) terms.add('활동피로');
+  // Changing service providers is different from changing tasks within a day.
+  if (/(?:전이지원|전이계획|전이기관|전이준비|기관전이|기관변경|서비스전이|서비스종료|이용종료|이용기간만료|다른기관|다른시설|새(?:로운)?기관|새(?:로운)?시설|시설이전|기관을?옮|시설을?옮|기관을?바꾸|시설을?바꾸|센터를?옮|주간보호센터로)/u.test(compact)) {
+    terms.add('기관전이');
+    terms.add('전이지원');
+    if (/가족|보호자|부모/u.test(compact)) terms.add('전이가족');
+    if (/환경|공간|적응/u.test(compact)) terms.add('시설적응');
+  }
+  if (/보호자|가족/u.test(compact) && /돌봄부담|서비스연속성|주간활동|돌봄공백|기관전이|전이지원/u.test(compact)) terms.add('가족의기대');
   return { compact, terms };
 }
 
@@ -56,12 +92,16 @@ function relevance(record, query) {
     if (key === '침' || (key === '팀' && !query.terms.has(key))) continue;
     // A single clothing observation can match several spellings of the same term.
     if (query.terms.has('옷찢기') && key !== '옷찢기' && /^옷(?:을)?찢/u.test(key)) continue;
-    if (query.terms.has(key) || (key && query.compact.includes(key))) score++;
+    if (query.terms.has(key) || (key && query.compact.includes(key))) {
+      score += query.terms.has(key) && ['디지털이용','기관전이','참여거절','기기종료','선호활동종료','활동피로'].includes(key) ? 2 : 1;
+    }
   }
   return score;
 }
 
 function priority(record, query) {
+  if (query.terms.has('기기종료') && record.keywords?.includes('기기종료')) return 1;
+  if (query.terms.has('기관전이') && record.keywords?.includes('기관전이')) return 1;
   if (query.terms.has('파손') && record.keywords?.includes('대기중공격')) return 1;
   if ((query.terms.has('자해') || query.terms.has('공격')) && record.keywords?.includes('복합기능')) return 1;
   return 0;
@@ -94,8 +134,12 @@ function withPassages(record, current, prior) {
 
 export function selectEvidence(records, question, earlierTopics = []) {
   const current = searchText(question);
-  const prior = /새(?:로운)?\s*사례|다른\s*(?:이용인|사례|대상자)|이전\s*(?:질문|사례)은?\s*잊/u.test(question)
+  const prior = /별개(?:의)?\s*질문|다른\s*주제|새(?:로운)?\s*사례|다른\s*(?:이용인|사례|대상자)|이전\s*(?:질문|사례)은?\s*잊/u.test(question)
     ? [] : earlierTopics.map(searchText);
+  if (!current.terms.has('디지털이용') && prior.at(-1)?.terms.has('디지털이용')
+    && /^(?:그걸|그거|그럼|그때|이걸|그런데|그래서|그냥|아니면|다보고|갑자기|지금)?(?:끄|꺼|끝내|중단|그만|종료|빼앗|뺏|내려놓|멈추)/u.test(current.compact)) {
+    for (const tag of ['활동전환','선호활동종료','기기종료','디지털이용']) current.terms.add(tag);
+  }
   const ranked = records.filter(r => r.verification === 'verified' && ['A', 'B'].includes(r.verificationGrade)
     && r.summary && typeof r.url === 'string' && r.url.startsWith('https://')).map(record => ({
       record,

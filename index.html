@@ -106,8 +106,18 @@ const topics = [
  ['이동 거부', '이동을 거부해요 활동 전환'], ['이탈', '밖으로 뛰쳐나가요'],
  ['이물 섭취', '교구를 삼켜요'], ['옷 찢기', '옷을 찢어요'], ['불안과 통증', '불안인지 통증인지'],
  ['종사자 지원', '팀원이 다쳤어요 종사자 상해 경험'], ['교육 효과', 'PBS 교육 효과와 실행 충실도'],
+ ['활동 거부', '활동을 거부해요 순서 선택과 선호 활동'], ['스마트폰', '스마트폰만 봐요 사용 목적과 디지털 접근'],
+ ['활동 마치기', '선호 활동 종료를 미리 알려도 힘들어요'], ['기관 전이', '새 기관으로 전이지원 계획과 적응'],
+ ['가족 협력', '주간활동서비스 보호자 돌봄 부담과 가족 협력'],
  ['낮활동 참여', '낮활동 참여 기회와 의사소통의 어려움'],
 ];
+const meetingQuestions = new Map([
+  ['활동 거부','활동을 바꾸거나 순서를 직접 고른 날과 충분히 쉰 날에 참여가 어떻게 달라졌나요?'],
+  ['스마트폰','이 시간에 스마트폰으로 무엇을 하나요? 대화, 휴식, 즐거움 중 무엇이 중요한지 본인에게 먼저 확인해 보세요.'],
+  ['활동 마치기','마치는 순간과 다음 활동이 시작되는 순간 중 언제 어려움이 나타나나요?'],
+  ['기관 전이','새 기관에서도 그대로 이어 가고 싶은 일과와 도움 요청 방법은 무엇인가요? 누구에게 무엇을 알려도 되는지 확인했나요?'],
+  ['가족 협력','당사자가 원하는 변화와 가족이 기대하는 변화를 각각 어떤 표현으로 확인했나요?'],
+]);
 let lookupSequence=0;
 const block=(type, value)=>{const element=document.createElement(type);element.textContent=value;return element;};
 async function showTopic(index) {
@@ -126,6 +136,12 @@ async function showTopic(index) {
     const matches = selectEvidence(records,query,[]);
     state.textContent = matches.length ? label+' · 관련 자료 '+matches.length+'건 · 제목을 누르면 결과와 한계가 보입니다.'
       : '일치하는 자료가 없습니다. 관찰한 행동을 구체적으로 적거나 다른 주제를 선택해 주세요.';
+    if (matches.length && meetingQuestions.has(label)) {
+      const prompt = block('p', meetingQuestions.get(label));
+      prompt.style.cssText='background:#eff7f4;border-left:3px solid #549585;padding:.7rem .9rem;margin:.75rem 0';
+      prompt.prepend(block('strong','팀에서 살펴볼 질문'),document.createElement('br'));
+      output.append(prompt);
+    }
     for (const ref of matches) {
       const details=document.createElement('details');
       details.className='cited-source';

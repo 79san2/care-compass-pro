@@ -160,3 +160,42 @@ test('the source browser uses the same selector and is included in offline and d
   }
 });
 
+
+test('device use alone does not imply refusal, while explicit refusal retrieves adult studies', () => {
+  const plain=ids('핸드폰만 봐요');
+  assert.ok(plain.includes('mobile-inclusion-2023') && plain.includes('kr-internet-2021'));
+  assert.ok(!plain.includes('kr-pbs-refusal-2022'));
+  assert.ok(!plain.includes('interruption-notice-2017'));
+  assert.deepEqual(ids('휴대폰 충전기 구입'),[]);
+  const both=ids('활동을 거부하고 핸드폰만 봐요');
+  for(const id of ['adult-choice-order-2003','adult-task-preference-1994','mobile-inclusion-2023','kr-pbs-refusal-2022']) assert.ok(both.includes(id));
+  assert.ok(ids('둘 다 싫다고 합니다.').includes('adult-task-preference-1994'));
+  assert.ok(ids('피곤해서 쉬고 싶다고 해요').includes('kr-day-experience-2021'));
+});
+
+test('distinguish activity interruption from provider transitions and preserve competing hypotheses', () => {
+  const stop=ids('끄면 소리를 질러요',['이용인이 유튜브를 봐요']);
+  for(const id of ['transition-visual-2009','interruption-notice-2017','jp-loud-2012','mobile-inclusion-2023']) assert.ok(stop.includes(id));
+  assert.ok(!stop.includes('older-care-transitions-2023'));
+  const move=ids('새 기관으로 옮길 때 가족과 어떻게 준비할까요?');
+  for(const id of ['older-care-transitions-2023','jp-facility-change-2024','nice-ng93','family-move-2025']) assert.ok(move.includes(id));
+  assert.ok(!move.includes('transition-visual-2009'));
+  assert.ok(!ids('다른 주제입니다. 새 기관으로 옮깁니다',['스마트폰을 써요']).includes('mobile-inclusion-2023'));
+  assert.ok(ids('주간활동서비스와 가족의 돌봄 부담').includes('kr-day-family-2023'));
+});
+
+test('mobile access, everyday transitions and provider changes stay separate in draft and review', async()=>{
+  let calls=0;
+  const result=await consult({question:'다른 시설로 옮길 예정인데 휴대폰만 봐요.',evidence,policy:{},generate:async([sys,payload])=>{
+    const rows=JSON.parse(payload.content).evidence;
+    assert.ok(rows.some(x=>x.id==='mobile-inclusion-2023'));
+    assert.ok(rows.some(x=>x.id==='older-care-transitions-2023'));
+    assert.match(sys.content,/기관·서비스 전이지원/);
+    assert.match(sys.content,/중독이나 거부로 단정하지/);
+    calls++;
+    return '기기 사용 목적을 확인하세요. [근거:mobile-inclusion-2023]';
+  }});
+  assert.equal(calls,2);
+  assert.deepEqual(result.citedEvidenceIds,['mobile-inclusion-2023']);
+});
+
