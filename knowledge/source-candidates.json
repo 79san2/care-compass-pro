@@ -129,6 +129,30 @@
       "originalStored": false,
       "lastChecked": "2026-12-27",
       "note": "원문과 보관 조건 확인 대기. 자문 근거에 미포함."
+    },
+    {
+      "id": "org-care-2026",
+      "title": "Bodryzlova 외(2026) Effects of Organisational and Managerial Interventions in Formal Care Settings on Aggressive Behaviour in Adults With Intellectual Disability or Autistic Adults",
+      "url": "https://doi.org/10.1111/jir.70157",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "good-care-2026",
+      "title": "Giesbers 외(2026) Good care for adults with severe intellectual disabilities and challenging behaviour living in residential settings: a multistakeholder concept mapping study",
+      "url": "https://doi.org/10.1080/20473869.2026.2751019",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
+    },
+    {
+      "id": "mental-health-qol-2026",
+      "title": "Mental Health Classification and Care for Individuals With Intellectual Disability and Severe Challenging Behaviour: A Three-Year Follow-Up on Quality of Life (2026)",
+      "url": "https://doi.org/10.1111/jar.70243",
+      "status": "pending_fulltext",
+      "eligibleForConsultation": false,
+      "originalStored": false
     }
   ]
 }
