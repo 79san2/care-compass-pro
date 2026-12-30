@@ -8,6 +8,30 @@ let persistentKey = false;
 let pendingQuestion = false;
 let activeRequest = null;
 const directHistory = [];
+let studyMode = 'learn';
+function chooseMode(mode) {
+  if(activeRequest){direct('directStatus').textContent='답변이 끝난 후 전환해 주세요.';return;}
+  studyMode = mode;
+  const work = mode === 'work';
+  direct('learnTab').setAttribute('aria-pressed', String(!work));
+  direct('workTab').setAttribute('aria-pressed', String(work));
+  direct('studyCard').hidden = work;
+  direct('purposeHint').textContent = work ? '현장 상황이나 공개 지침의 문구를 적고 적용 방법을 확인하세요. 최신 지침은 자동 조회되지 않습니다.' : '개념을 익히고 사례에 적용한 뒤, 내 답에 대한 피드백을 받아 보세요.';
+  direct('exampleOne').textContent = work ? '지원 방법' : '개념 배우기';
+  direct('exampleTwo').textContent = work ? '사업안내 확인' : '사례로 연습하기';
+  setConversationMode(directHistory.length>0);
+  if(directHistory.length) direct('directStatus').textContent='이전 대화를 이어갑니다. 다른 주제라면 새 대화를 눌러 주세요.';
+}
+if(direct('learnTab')?.addEventListener && direct('workTab')?.addEventListener){
+  direct('learnTab').addEventListener('click',()=>chooseMode('learn'));
+  direct('workTab').addEventListener('click',()=>chooseMode('work'));
+  ['exampleOne','exampleTwo'].forEach((id,i)=>direct(id).addEventListener('click',()=>{
+    const input=direct('directQuestion');
+    const example=(studyMode==='work'?['활동을 거절할 때 선택을 존중하면서 참여 기회를 어떻게 제안할까요?', '아래 사업안내에서 대상, 기한, 필요한 서류와 추가 확인할 점을 구분해 주세요.\n연도와 발췌문을 입력하세요.']:['긍정행동지원에서 행동의 기능을 예시로 설명해 주세요.', '관찰과 해석을 구분하는 문제 한 개를 내고 제 답을 기다려 주세요.'])[i];
+    if(!input.value.trim()||confirm('입력한 내용을 예시로 바꿀까요?')) input.value=example;
+    input.focus();
+  }));
+}
 try {
   accessKey = localStorage.getItem(accessSlot) || '';
   persistentKey = Boolean(accessKey);
@@ -39,6 +63,7 @@ function cancelRequest() {
 }
 function clearDirect() {
   cancelRequest();
+  if(direct("myTry")) direct("myTry").value="";
   window.consultationVoice?.stop();
   if (direct('voiceStatus')) direct('voiceStatus').textContent = '';
   setConversationMode(false);
@@ -74,7 +99,7 @@ direct('removeKey').addEventListener('click', () => {
   direct('directStatus').textContent = '인증키를 삭제했습니다.';
 });
 refreshKeyState();
-direct('directStatus').textContent = accessKey ? direct('keyState').textContent : '첫 자문 때 개인용 인증키를 연결해 주세요.';
+direct('directStatus').textContent = accessKey ? direct('keyState').textContent : 'AI 답변은 처음 한 번 개인용 인증키를 연결해 주세요.';
 
 function offerDirectSite() {
   direct('alternate').hidden = location.origin === workerOrigin;
@@ -265,12 +290,12 @@ function setConversationMode(ongoing, followUp = null) {
   const heading = direct('conversationHeading');
   const input = direct('directQuestion');
   if (heading) {
-    heading.textContent = ongoing ? '자문 대화' : '어떤 어려움이 있으신가요?';
+    heading.textContent = studyMode==='work' ? (ongoing?'실무지원 대화':'무엇을 확인하고 싶으세요?') : (ongoing?'학습 대화':'무엇을 배우고 싶으세요?');
     direct('conversationIntro').hidden = ongoing;
     const prompts = direct('followPrompts');
     prompts.hidden = !ongoing;
     prompts.open = ongoing && !followUp;
-    direct('questionLabel').textContent = ongoing ? '이어서 이야기하기' : '고민 또는 추가 질문';
+    direct('questionLabel').textContent = ongoing ? '이어서 이야기하기' : '나의 질문';
   }
   input.removeAttribute('aria-describedby');
   if (followUp) {
@@ -280,8 +305,8 @@ function setConversationMode(ongoing, followUp = null) {
     direct('askButton').textContent = '답변 보내기';
     return;
   }
-  input.placeholder = ongoing ? '더 궁금한 점이나 새로 알게 된 내용을 적어 주세요.' : '지원 과정에서 겪고 있는 어려움을 이야기해 주세요.';
-  direct('askButton').textContent = ongoing ? '후속 질문 보내기' : '전문자문 받기';
+  input.placeholder = ongoing ? '더 궁금한 점이나 새로 알게 된 내용을 적어 주세요.' : studyMode==='work'?'현장 상황이나 확인할 지침의 문구를 적어 주세요.':'배우고 싶은 내용을 적어 주세요.';
+  direct('askButton').textContent = ongoing ? '후속 질문 보내기' : studyMode==='work'?'실무 질문하기':'학습 시작하기';
 }
 
 direct('followPrompts')?.addEventListener('click', event => {
@@ -327,15 +352,15 @@ function appendAnswer(question, data) {
   actions.className = 'turn-actions';
   const read = window.consultationVoice?.readButton(data.answer);
   if (read) actions.append(read);
-  for (const label of ['자문 복사', '자문 공유']) {
+  for (const label of ['답변 복사', '답변 공유']) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
     button.onclick = async () => {
       if (!confirm('공유할 자문에 개인정보나 민감한 내용이 없는지 확인하셨나요?')) return;
       try {
-        if (label === '자문 공유' && navigator.share) await navigator.share({ title: '돌봄나침반 PRO 전문자문', text });
-        else { await navigator.clipboard.writeText(text); direct('directStatus').textContent = '자문 복사 완료'; }
+        if (label === '답변 공유' && navigator.share) await navigator.share({ title: '돌봄나침반 PRO', text });
+        else { await navigator.clipboard.writeText(text); direct('directStatus').textContent = '답변 복사 완료'; }
       } catch (error) {
         if (error.name !== 'AbortError') direct('directStatus').textContent = '답변을 직접 선택해 복사해 주세요.';
       }
@@ -379,7 +404,7 @@ function consultationBody(question, localReferences) {
     }
     return { role: item.role, content };
   });
-  const payload = { question, history, localReferences };
+  const payload = { question, history, localReferences, mode:studyMode };
   let body = JSON.stringify(payload);
   while (body.length > 24000 && history.length) {
     history.splice(history.length > 4 ? 2 : 0, 2);
@@ -404,7 +429,7 @@ async function askDirect() {
     return;
   }
   if (!accessKey) {
-    status.textContent = '개인용 인증키를 입력하면 작성한 질문으로 자문을 시작합니다.';
+    status.textContent = '개인용 인증키를 입력하면 작성한 질문으로 학습과 실무 질문을 시작합니다.';
     showKeyForm(true);
     return;
   }
@@ -418,7 +443,7 @@ async function askDirect() {
   status.textContent = '자문 서버에 질문을 보내고 있습니다…';
   let timer;
   let stage = '';
-  const stageLabels = { draft: '자문 초안 작성', review: '근거와 답변 검토' };
+  const stageLabels = { draft: '답변 초안 작성', review: '근거와 답변 검토' };
   function startTimer() {
     clearTimeout(timer);
     timer = setTimeout(() => controller.abort(), 180000);
@@ -464,7 +489,7 @@ async function askDirect() {
     const asked = appendAnswer(question, data);
     directHistory.push({ role:'user', content:question }, { role:'assistant', content:data.answer, asked });
     if (input.value.trim() === question) input.value = '';
-    status.textContent = '자문 답변 완료';
+    status.textContent = '답변 완료';
   } catch {
     if (activeRequest !== controller) return;
     const point = stageLabels[stage] || (receivedHeaders ? '답변 수신' : '접수 확인');

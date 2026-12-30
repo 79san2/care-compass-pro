@@ -2,7 +2,7 @@ import { selectEvidence } from './evidence.mjs';
 
 export const MAX_HISTORY_MESSAGES = 24;
 
-export async function consult({question,history=[],localReferences=[],evidence,policy,generate}){
+export async function consult({mode,question,history=[],localReferences=[],evidence,policy,generate}){
  if(typeof question!=="string"||!question.trim()||question.length>12000)throw Error("Invalid question");
  const dialogue = history.slice(-MAX_HISTORY_MESSAGES);
  const userTurns = dialogue.filter(item => item.role === 'user');
@@ -33,7 +33,10 @@ export async function consult({question,history=[],localReferences=[],evidence,p
    "근거가 뒷받침하는 문장 바로 뒤에 [근거:ID]를 붙이고 지침의 해당 원칙을 설명한다. 정보가 충분하지 않은 개별 방법은 현장 적용 제안이라고 밝힌다. 법령은 권리·제도 판단에, 개별 사례는 비교에, 종사자 교육 연구는 해당 교육의 판단에만 사용한다. 관련 근거가 없으면 직접 근거 부족을 밝힌다.",
    "팀원에게 전달할 자문이나 사례 대화의 최종 정리를 요청하면 '## 팀원에게 전달할 자문'에 그대로 읽어줄 수 있는 존댓말 한 단락으로 판단·이유·실행 제안을 쓰고 '## 다음 슈퍼비전에서 확인할 점'에 관찰 기준 하나와 재검토 조건을 쓴다. 합의·실행·효과를 지어내지 말고 이때는 추가 질문으로 끝내지 않는다."
  ].join(" ");
- const instructions = [system, subjectContinuity, exchange, turnInstructions, professionalAdvice].join("\n");
+ const format = mode==='learn'
+   ? "자기주도학습 모드다. 질문한 실무자가 학습자다. 개념 설명에는 쉬운 핵심 개념, 가상의 현장 예시, 스스로 생각할 질문 한 가지를 제시한다. 연습 문제 요청 시 정답을 미리 말하지 않고 응답을 기다린다. 학습자의 답에는 잘 짚은 점과 수정할 점을 근거와 함께 설명한다. 요약이나 학습 노트 요청 시 요청한 결과만 준다. 긴급 상황은 안전을 우선한다."
+   : mode==='work' ? "실무지원 모드다. 요청한 문서 초안 또는 현장 판단과 바로 할 일부터 답한다. 사업안내나 행정지침은 제공된 해당 연도 원문 범위에서만 대상, 기한, 서류와 근거 위치를 정리한다. 누락된 정보는 확인 필요로 표시한다. 근거가 없으면 최신 규정을 추측하지 말고 해당 문구를 요청한다." : turnInstructions;
+ const instructions = [system, subjectContinuity, exchange, professionalAdvice, format].join("\n");
  const priorQuestion = dialogue.filter(item => item.role === 'assistant').at(-1)?.content || "";
  const userContext = userTurns.map(item => item.content);
  const input = { question, history: dialogue, contextForSubject: { priorQuestion, userContext }, localReferences, evidence: selected };

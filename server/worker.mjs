@@ -131,7 +131,7 @@ export default {
         let passes = 0;
         try {
           const data = await consult({
-            question: body.question, history, localReferences, evidence, policy,
+            mode: body.mode, question: body.question, history, localReferences, evidence, policy,
             generate: async messages => {
               stage = ++passes === 1 ? 'draft' : 'review';
               onStage(stage);
