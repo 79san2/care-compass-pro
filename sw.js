@@ -1,4 +1,4 @@
-const CACHE = 'care-compass-pro-v12';
+const CACHE = 'care-compass-pro-v13';
 const shell = ['./', './consultation.js', './consultation.js?v=12', './consultation-voice.js', './manifest.json', './icon.svg', './engine/evidence.mjs', './knowledge/dedup.mjs', './knowledge/evidence.json'];
 const urls = new Set(shell.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil(
