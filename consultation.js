@@ -16,7 +16,7 @@ function chooseMode(mode) {
   direct('learnTab').setAttribute('aria-pressed', String(!work));
   direct('workTab').setAttribute('aria-pressed', String(work));
   direct('studyCard').hidden = work;
-  direct('purposeHint').textContent = work ? '현장 상황이나 공개 지침의 문구를 적고 적용 방법을 확인하세요. 최신 지침은 자동 조회되지 않습니다.' : '개념을 익히고 사례에 적용한 뒤, 내 답에 대한 피드백을 받아 보세요.';
+  direct('purposeHint').textContent = work ? '현장 상황이나 공개 지침의 문구를 적고 적용 방법을 확인하세요. 최신 지침은 자동 조회되지 않습니다.' : '질문을 쓰거나 아래 예시를 골라 시작하세요.';
   direct('exampleOne').textContent = work ? '지원 방법' : '개념 배우기';
   direct('exampleTwo').textContent = work ? '사업안내 확인' : '사례로 연습하기';
   setConversationMode(directHistory.length>0);
@@ -357,7 +357,7 @@ function appendAnswer(question, data) {
     button.type = 'button';
     button.textContent = label;
     button.onclick = async () => {
-      if (!confirm('공유할 자문에 개인정보나 민감한 내용이 없는지 확인하셨나요?')) return;
+      if (!confirm('공유할 내용에 개인정보나 민감한 내용이 없는지 확인하셨나요?')) return;
       try {
         if (label === '답변 공유' && navigator.share) await navigator.share({ title: '돌봄나침반 PRO', text });
         else { await navigator.clipboard.writeText(text); direct('directStatus').textContent = '답변 복사 완료'; }
@@ -366,6 +366,18 @@ function appendAnswer(question, data) {
       }
     };
     actions.append(button);
+  }
+  if(direct('memo')){
+    const take=node('button','노트에 담기');
+    take.onclick=()=>{
+      const field=direct('memoText');
+      if(field.value.trim()&&!confirm('작성 중인 노트 초안을 답변으로 바꿀까요?'))return;
+      field.value=text;
+      direct('memo').open=true;
+      direct('memoStatus').textContent='필요한 부분만 남기고 노트 저장을 눌러 주세요.';
+      field.focus();
+    };
+    actions.append(take);
   }
   turn.append(actions);
   const nextQuestion = answerBody.querySelector('.next-question');
@@ -515,4 +527,37 @@ async function askDirect() {
       direct('askButton').disabled = false;
     }
   }
+}
+
+if(direct('fontToggle')?.tagName==='BUTTON'){
+ const font=direct('fontToggle'), slot='compass-memos-v1';
+ function scale(big){
+   document.documentElement.classList.toggle('big',big);
+   font.textContent=big?'기본 글씨':'큰 글씨';
+   font.setAttribute('aria-pressed',String(big));
+ }
+ try{scale(localStorage.getItem('compass-big')==='1')}catch{}
+ font.onclick=()=>{const big=font.getAttribute('aria-pressed')!=='true';scale(big);try{localStorage.setItem('compass-big',big?'1':'0')}catch{}};
+ const status=direct('memoStatus'),field=direct('memoText');
+ function list(){return JSON.parse(localStorage.getItem(slot)||'[]')}
+ function updateNotes(change){
+   try{
+    const rows=change?change(list()):list();
+    if(change)localStorage.setItem(slot,JSON.stringify(rows));
+    const panel=direct('noteList'); panel.replaceChildren();
+    for(const row of rows){
+      const item=node('article'),erase=node('button','삭제');
+      erase.onclick=()=>{if(confirm('이 노트를 삭제할까요?')&&updateNotes(all=>all.filter(x=>x.id!==row.id)))status.textContent='삭제했습니다.'};
+      item.append(node('strong',row.date),node('p',row.body),erase);panel.append(item);
+    }
+    return true;
+   }catch{status.textContent='저장 공간이나 브라우저 설정을 확인하세요.';return false}
+ }
+ direct('saveMemo').onclick=()=>{
+   if(!field.value.trim()||field.value.length>12000){status.textContent='1~12,000자 이내로 작성하세요.';return}
+   if(updateNotes(all=>[{date:new Date().toLocaleDateString('ko-KR'),body:field.value.trim(),id:crypto.randomUUID()},...all])){
+    field.value='';status.textContent='이 기기에 저장했습니다.';
+   }
+ };
+ updateNotes();
 }
